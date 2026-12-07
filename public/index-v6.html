@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEEFE6">
+<title>冠と兜の都 — 権威と権力が織りなした京都</title>
+<style>
+:root{
+ --bg:#EEEFE6;--surface:#F5F6ED;--surface2:#FAFBF2;--ink:#2B2F36;--muted:#5C6169;--line:#D2D4C6;--br:#7a5810;
+ --gold:#8a6d3b;--goldbg:#f1eadb;--violet:#625775;--violetbg:#eeebf2;
+ --crown: #d4af37; /* 権威（冠・金） */
+ --sword: #c93a40; /* 権力（兜・赤） */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--fsz,1))/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere}
+main{width:100%;max-width:680px;margin:auto;padding:14px 13px calc(30px + env(safe-area-inset-bottom))}
+
+header{padding:2px 2px 10px}
+.compact-header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.compact-header h1{font-size:clamp(21px,6vw,29px);white-space:nowrap;font-family:"Yu Mincho",YuMincho,serif}
+.compact-header .kicker{margin-bottom:3px}
+.compact-header .sub{text-align:right;font-size:calc(10px*var(--fsz,1));line-height:1.45;margin:0 1px 2px 0}
+.kicker{font-size:calc(11px*var(--fsz,1));letter-spacing:.19em;color:var(--muted);margin:0 0 6px}
+h1{font:700 clamp(27px,8vw,37px)/1.06 "Yu Mincho",YuMincho,serif;letter-spacing:.035em;margin:0}
+.sub{font-size:calc(10px*var(--fsz,1));letter-spacing:.14em;color:var(--muted);margin:7px 0 0}
+.intro{font-size:calc(13px*var(--fsz,1));line-height:1.65;color:#4A4F57;margin:15px 0 16px;padding:0 1px}
+
+.path{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:5px;margin-bottom:16px}
+.path div:not(.arrow){border:1px solid var(--line);background:var(--surface);border-radius:6px;text-align:center;padding:8px 3px}
+.path b{display:block;font:600 13px "Yu Mincho",YuMincho,serif;letter-spacing:.08em}
+.path small{display:block;color:var(--muted);font-size:calc(10px*var(--fsz,1));margin-top:2px}
+.arrow{text-align:center;color:var(--muted)}
+
+.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:calc(11px*var(--fsz,1));color:var(--ink);margin:0 0 12px 2px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.timeline{position:relative}
+.timeline:before{content:"";position:absolute;left:15px;top:15px;bottom:18px;width:1px;background:var(--line)}
+.act{position:relative;padding-left:39px;margin:0 0 12px}
+
+/* 縦書きの「第一幕」 */
+.vertical-act {
+  position:absolute; left:0; top:12px; width:31px;
+  background:var(--bg); z-index:1;
+  display:flex; align-items:center; justify-content:center;
+  padding:4px 0;
+}
+.vertical-act span {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Yu Mincho", YuMincho, serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+}
+
+details{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.02)}
+summary{list-style:none;cursor:pointer;padding:12px 12px 12px 14px;display:flex;align-items:flex-start;gap:10px;background:var(--surface)}
+summary::-webkit-details-marker{display:none}
+.summary-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+
+/* 1段目：図形・表題・時代 */
+.row-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:4px;margin-bottom:2px}
+
+/* 権威（冠）と権力（兜）の図形 */
+.diagram {
+  position: relative; width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 2px; flex-shrink: 0;
+}
+.d-crown, .d-sword { border-radius: 50%; position: absolute; box-sizing: border-box; }
+.d-crown { background: var(--crown); }
+.d-sword { background: var(--sword); }
+.dia-1 .d-crown { width: 22px; height: 22px; }
+.dia-1 .d-sword { display: none; }
+.dia-2 .d-crown { width: 22px; height: 22px; }
+.dia-2 .d-sword { width: 10px; height: 10px; bottom: 3px; border: 1.5px solid var(--surface); z-index: 2; }
+.dia-3 { display: flex; flex-direction: row; gap: 2px; }
+.dia-3 .d-crown, .dia-3 .d-sword { position: static; width: 14px; height: 14px; }
+.dia-4 .d-sword { width: 22px; height: 22px; }
+.dia-4 .d-crown { width: 10px; height: 10px; border: 1.5px solid var(--surface); z-index: 2; }
+.dia-5 .d-sword { width: 20px; height: 20px; bottom: 1px; }
+.dia-5 .d-crown { width: 10px; height: 10px; top: 1px; border: 1.5px solid var(--surface); z-index: 2; }
+.dia-6 .d-crown { width: 20px; height: 20px; top: 1px; }
+.dia-6 .d-sword { width: 10px; height: 10px; bottom: 1px; border: 1.5px solid var(--surface); z-index: 2; }
+
+.row-head .acttitle{font-weight:700;font-size:calc(15px*var(--fsz,1));font-family:"Yu Mincho",YuMincho,serif;color:var(--ink);white-space:nowrap}
+.row-head .era{font-size:calc(11px*var(--fsz,1));color:var(--muted);white-space:nowrap}
+.row-head .divider{color:var(--line);font-size:calc(11px*var(--fsz,1))}
+
+/* 2段目・3段目：主題・背景 */
+.mini{font-size:calc(11.5px*var(--fsz,1));line-height:1.45;padding:7px 10px;border-radius:5px;display:flex;align-items:flex-start;gap:6px;}
+.mini.c{background:var(--goldbg)}
+.mini.p{background:var(--violetbg)}
+.mini b{flex:0 0 58px; font-size:calc(10.5px*var(--fsz,1));letter-spacing:.02em;font-weight:700;margin-top:1px}
+.mini.c b{color:var(--gold)}.mini.p b{color:var(--violet)}
+.mini span{flex:1; min-width:0; word-break:break-word}
+
+.chevron{color:var(--muted);font-size:calc(18px*var(--fsz,1));transition:transform .15s;margin-top:2px;flex-shrink:0}
+details[open] .chevron{transform:rotate(180deg)}
+
+/* 展開後の詳細部分 */
+.detail{border-top:1px solid var(--line);padding:14px;background:var(--surface2)}
+.detailgrid{display:grid;gap:12px}
+.lane{border-radius:6px;padding:12px}
+.lane.c{background:var(--goldbg)}
+.lane.p{background:var(--violetbg)}
+.lane h3{font-size:calc(12px*var(--fsz,1));margin:0 0 6px;font-weight:700}
+.lane.c h3{color:var(--gold)}.lane.p h3{color:var(--violet)}
+.lane p{font-size:calc(12.5px*var(--fsz,1));line-height:1.65;margin:0;color:var(--ink)}
+
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.people h4{font-size:calc(10.5px*var(--fsz,1));color:var(--muted);font-weight:600;margin:0 0 7px;letter-spacing:.03em}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:calc(11px*var(--fsz,1));border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:4px 7px;line-height:1.4}
+
+/* 末尾の話数リンク */
+.links{display:flex;align-items:baseline;gap:8px;border-top:1px dashed var(--line);margin-top:16px;padding-top:12px;color:var(--muted);font-size:calc(11px*var(--fsz,1));font-weight:600}
+.links .story-link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.links .story-link:active{color:var(--sword)}
+.footnote{font-size:calc(10px*var(--fsz,1));color:var(--muted);line-height:1.6;margin:15px 2px 0}
+
+@media(min-width:600px){
+ main{padding:30px 22px 50px}
+ .detailgrid{grid-template-columns:1fr 1fr}
+ .lane{min-height:100%}
+ .summary-content{gap:9px}
+ .mini{font-size:calc(12px*var(--fsz,1));padding:8px 12px;gap:8px}
+ .mini b{flex:0 0 62px;font-size:calc(11px*var(--fsz,1))}
+}
+
+@media(max-width:400px){
+ main{padding:10px 8px 24px}
+ .compact-header h1{font-size:calc(20px*var(--fsz,1))}
+ .intro{font-size:calc(11px*var(--fsz,1))}
+ .path{margin-bottom:12px}
+ .act{padding-left:28px; margin-bottom:10px}
+ .timeline:before{left:12px}
+ .vertical-act{width:25px; top:10px}
+ .vertical-act span{font-size:calc(12px*var(--fsz,1))}
+ 
+ summary{padding:10px 8px 10px 10px;gap:6px}
+ .summary-content{gap:6px}
+ 
+ .row-head{row-gap:2px;column-gap:4px}
+ .row-head .acttitle{font-size:calc(14px*var(--fsz,1))}
+ .row-head .era{font-size:calc(10px*var(--fsz,1))}
+ .row-head .divider{font-size:calc(10px*var(--fsz,1));margin:0 1px}
+ 
+ .diagram{width:22px; height:22px; margin-right:2px}
+ .dia-1 .d-crown { width: 18px; height: 18px; }
+ .dia-2 .d-crown { width: 18px; height: 18px; }
+ .dia-2 .d-sword { width: 9px; height: 9px; bottom: 2px; }
+ .dia-3 .d-crown, .dia-3 .d-sword { width: 12px; height: 12px; }
+ .dia-4 .d-sword { width: 18px; height: 18px; }
+ .dia-4 .d-crown { width: 9px; height: 9px; }
+ .dia-5 .d-sword { width: 16px; height: 16px; bottom: 1px; }
+ .dia-5 .d-crown { width: 9px; height: 9px; top: 1px; }
+ .dia-6 .d-crown { width: 16px; height: 16px; top: 1px; }
+ .dia-6 .d-sword { width: 9px; height: 9px; bottom: 1px; }
+
+ .mini{padding:6px 8px; font-size:calc(11px*var(--fsz,1)); gap:4px}
+ .mini b{font-size:calc(9.5px*var(--fsz,1)); flex:0 0 54px; letter-spacing:0}
+ 
+ .chevron{font-size:calc(16px*var(--fsz,1))}
+ 
+ .detail{padding:12px 10px}
+ .lane{padding:10px}
+ .lane h3{font-size:calc(11px*var(--fsz,1))}
+ .lane p{font-size:calc(12px*var(--fsz,1));line-height:1.6}
+ .people{grid-template-columns:1fr;gap:12px}
+ .chips{gap:4px}
+ .chip{font-size:calc(10.5px*var(--fsz,1));padding:3px 5px}
+}
+
+html{scroll-snap-type:y proximity}
+.page{scroll-snap-align:start}
+.p1{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:18px 6px}
+.p1 .kicker{margin:0 0 10px}
+h1.title{font:700 clamp(30px,9.5vw,44px)/1.25 "Yu Mincho",YuMincho,"Hiragino Mincho ProN",serif;letter-spacing:.05em;margin:0 0 14px}
+.title .ta{border-bottom:4px solid var(--crown);padding-bottom:1px}
+.title .ts{border-bottom:4px solid var(--sword);padding-bottom:1px}
+.p1 .legend{margin:0 0 18px 0}
+.pre p{font-size:calc(15px*var(--fsz,1));line-height:1.95;margin:0 0 .75em;color:#2B2F36}
+.next{font-size:calc(12px*var(--fsz,1));color:var(--muted);margin:14px 0 0;text-align:right}
+.p2{padding-top:14px;min-height:100vh;min-height:100svh}
+.p2head{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px}
+.p2head b{font:700 15px "Yu Mincho",YuMincho,serif;letter-spacing:.1em}
+.p2head span{font-size:calc(10px*var(--fsz,1));color:var(--muted)}
+.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+summary{padding:9px 8px 9px 10px}
+.summary-content{gap:5px}
+.mini{padding:4px 8px}
+.act{margin-bottom:8px}
+.timeline:before{display:none}
+@media(max-width:400px){.pre p{font-size:calc(14px*var(--fsz,1));line-height:1.9}}
+
+.subtitle{font:600 clamp(14px,4.2vw,17px)/1.5 "Yu Mincho",YuMincho,"Hiragino Mincho ProN",serif;letter-spacing:.14em;color:var(--muted);margin:-6px 0 16px}
+/* ▼ 帯の色：token.md の指定色に差し替える（現在は仮の同一色） */
+:root{--act1:#1F4E89;--act2:#9E2B3C;--act3:#2E7D6F;--act4:#E0A526;--act5:#B04A74;--act6:#D9702B}
+.act-1{--band:var(--act1)}.act-2{--band:var(--act2)}.act-3{--band:var(--act3)}
+.act-4{--band:var(--act4)}.act-5{--band:var(--act5)}.act-6{--band:var(--act6)}
+/* ▲ ここまで */
+.vertical-act{top:0;bottom:0;background:var(--band);border-radius:8px 0 0 8px;align-items:flex-start;padding:12px 0}
+.vertical-act span{color:#fff}
+.act{padding-left:34px}
+.links{flex-wrap:wrap;row-gap:6px}
+.links .act-link{color:var(--ink);font:700 12px "Yu Mincho",YuMincho,serif;letter-spacing:.08em;text-decoration:none;border-bottom:1.5px solid var(--band);padding-bottom:1px}
+@media(max-width:400px){.act{padding-left:28px}.vertical-act{width:25px;padding:10px 0}}
+.people .evt{grid-column:1/-1}
+.fszbtn{flex:0 0 auto;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid var(--rl);border-radius:4px;padding:2px 8px;color:var(--mu);background:var(--pa);line-height:1.4;cursor:pointer}.fszbtn:hover{border-color:var(--gr);color:var(--gr)}.fszbtn.on{background:var(--gr);color:var(--pa);border-color:var(--gr)}.titlerow{display:flex;align-items:flex-start;gap:10px}.titlerow>h1,.titlerow>h1.title{flex:1;min-width:0}</style>
+</head>
+<body>
+<main>
+<section class="page p1">
+ <p class="kicker">KYOTO</p>
+ <div class="titlerow"><h1 class="title"><span class="ta">冠</span>と<span class="ts">兜</span>の都</h1><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div>
+ <p class="subtitle">権威と権力が織りなした京都</p>
+ <div class="legend">
+  <span><i class="dot" style="background:var(--crown)"></i>権威（冠）天皇・朝廷</span>
+  <span><i class="dot" style="background:var(--sword)"></i>権力（兜）武士・幕府</span>
+ </div>
+ <div class="pre">
+  <p>京都の歴史を、二つの象徴から読み解きます。</p>
+  <p>「冠（かんむり）」は、天皇と朝廷の「権威」。「兜（かぶと）」は、武士と幕府が握る「権力」。両者は、時に協力し、時に対立しながら、京都の都市と文化を形づくってきました。</p>
+  <p>その痕跡は、寺社、庭園、建築、祭礼、工芸の姿で、今も受け継がれています。</p>
+  <p>ここで紹介するのは、残された痕跡と文献そして伝承を元に、独自の視点と解釈で描いてみた物語です。</p>
+  <p>見慣れた風景も、背後の物語を知ると、少し違って見えてくるかもしれません。</p>
+ </div>
+ <p class="next">全六幕で、歴史の潮流を見てみましょう ↓</p>
+</section>
+
+<section class="page p2">
+<div class="p2head"><b>目録</b><span>指で触れて詳細を開く</span></div>
+<div class="timeline" id="timeline"></div>
+
+<p class="footnote">幕の区切りは、大局をつかむための目安です。人物と舞台は、各幕の物語に登場する主なものです。この目録は、史実や言い伝えをもとにした一つの見方であり、定説を示すものではありません。</p>
+</section>
+</main>
+
+<script>
+const data=[
+{n:"一",dia:1,title:"境界と浄土",era:"古代から平安",
+stories:[{t:"第１話",id:"story-01"},{t:"第２話",id:"story-02"},{t:"第３話",id:"story-03"}],
+c:"見えない世界を、目に見える形にする。都の設計を起点に、密教の宇宙観や浄土への願いが、寺院・仏像・祭祀となって都市に表れます。「境界」は聖と俗を分けるしるし、「浄土」は死後の理想の世界です。",
+p:"都の土台に、朝廷の政治と、信仰・恐れが重なる。桓武天皇による遷都のもと、朝廷と貴族が力を持ち、摂関家が政治と文化を主導しました。都の秩序は、祭祀や怨霊への祈りとも結びついていました。",
+ppl:["空海", "菅原道真", "藤原頼通", "桓武天皇", "嵯峨天皇", "秦氏", "賀茂氏"],stg:["東寺", "平等院", "北野天満宮", "八坂神社"],evt:[],
+mc:"密教・浄土・祭祀",mp:"天皇・朝廷・摂関政治"},
+
+{n:"二",dia:2,title:"祈りと精神",era:"平安末期から鎌倉",
+stories:[{t:"第４話",id:"story-04"}],
+c:"救いを求める祈りと、自分の内面を見つめる精神。末法の不安のなか、来世への願いが仏像や大きな寺院となって広がります。同時に、山門や茶、念仏の姿には、心のあり方を空間や行いで表す動きも見えます。",
+p:"朝廷の内側に武士が入り、政治と景観を変える。朝廷・院の争いを背景に武士が台頭し、平清盛は朝廷との関係を通じて力を伸ばしました。武士と朝廷は入れ替わったのではなく、協力と緊張を重ねました。",
+ppl:["平清盛", "後白河法皇", "法然", "円爾"],stg:["三十三間堂", "東福寺", "知恩院", "南禅寺", "建仁寺"],evt:["壬生狂言", "院政"],
+mc:"仏像・山門・念仏・茶",mp:"院政・平氏・武士の台頭"},
+
+{n:"三",dia:3,title:"動乱と余白",era:"鎌倉末期から南北朝",
+stories:[{t:"第５話",id:"story-05"}],
+c:"失われていく世の中から、余白の力を引き出す。禅の思想が庭園や水墨画に表れ、描き切らないことで想像を広げる表現が生まれます。夢窓疎石ゆかりの庭園に、新しい美意識が見えます。",
+p:"勝者の政治と、敗者への祈りが、同じ都にあった。後醍醐天皇と足利尊氏が対立し、朝廷は南北に分かれました。尊氏は新しい武家政権を築く一方、天龍寺を創建して後醍醐天皇の冥福を祈りました。",
+ppl:["夢窓疎石", "後醍醐天皇", "足利尊氏"],stg:["天龍寺", "大徳寺"],evt:["南北朝"],
+mc:"禅・庭園・水墨画・余白",mp:"建武政権・南北朝・足利氏"},
+
+{n:"四",dia:4,title:"北山と東山",era:"室町",
+stories:[{t:"第６話",id:"story-06"}],
+c:"金閣と銀閣、足し算と引き算の美。北山文化と東山文化は、異なる時代の状況のもとで、異なる美を京都に残しました。華やかさと簡素さは、一直線の進歩ではなく、対比として見えてきます。",
+p:"権威と権力が隣り合い、町の担い手が広がる。将軍家が京都に拠点を置き、幕府の権力は朝廷の権威と近づきました。応仁の乱の後は、町の再建や祭礼を町衆が支えるようになります。",
+ppl:["足利義満", "足利義政", "町衆", "細川勝元", "世阿弥"],stg:["金閣寺", "銀閣寺", "龍安寺", "妙心寺"],evt:["祇園祭"],
+mc:"金閣・銀閣・能・書院造",mp:"将軍家・公家・町衆"},
+
+{n:"五",dia:5,title:"侘びと編集",era:"安土桃山から江戸",
+stories:[{t:"第７話",id:"story-07"},{t:"第８話",id:"story-08"},{t:"第９話",id:"story-09"}],
+c:"小さくすること、組み替えること、美をつくる二つの方法。茶の湯は、限られた空間や道具に価値を見いだしました。江戸時代には、過去の文化を選び直し、組み合わせて新しい美をつくる動きが広がります。",
+p:"権威と向き合う権力と、文化を育てる都市。天下人は都市の形を組み替え、豊臣政権や徳川幕府は城や拠点で存在を示しました。一方、政治の実権が限られていた宮廷や公家の文化も続き、実権とは別の権威を保ちました。",
+ppl:["織田信長", "豊臣秀吉", "徳川家康", "千利休"],stg:["二条城", "御土居", "寺町通"],evt:[],
+mc:"茶の湯・待庵・障壁画・琳派",mp:"天下人・豊臣政権・徳川幕府"},
+
+{n:"六",dia:6,title:"伝統と未来",era:"幕末から近代",
+stories:[{t:"第１０話",id:"story-10"}],
+c:"失われた中心の代わりに、記憶と技術で未来へつなぐ。琵琶湖疏水のような近代の技術、平安神宮や時代祭、伝統工芸を通じて、京都は自らの過去を新しい時代に合わせて表し直しました。「伝統」もまた、時代とともにつくり直されてきました。",
+p:"幕府の統治が終わり、政治の中心を離れた京都を、市民が支える。大政奉還で幕府は政権を朝廷に返し、天皇も東京へ移りました。京都は政治の中心ではなくなり、その後は、府や市、技術者、市民が新しい都市の土台を整えました。",
+ppl:["田辺朔郎", "市民"],stg:["二条城", "琵琶湖疏水", "南禅寺水路閣", "平安神宮", "西陣"],evt:[],
+mc:"琵琶湖疏水・時代祭・工芸",mp:"明治政府・京都府・市民"}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=a=>a.map(x=>`<span class="chip" data-q="${esc(x)}">${esc(x)}</span>`).join("");
+const timeline=document.getElementById("timeline");
+
+timeline.innerHTML=data.map((a,i)=>`
+<section class="act act-${i+1}" id="act-${String(i+1).padStart(2,'0')}">
+ <div class="vertical-act"><span>第${a.n}幕</span></div>
+ <details>
+  <summary>
+   <div class="summary-content">
+    <div class="row-head">
+     <div class="diagram dia-${a.dia}" aria-hidden="true">
+      <div class="d-sword"></div>
+      <div class="d-crown"></div>
+     </div>
+     <span class="acttitle">${a.title}</span>
+     <span class="divider">|</span>
+     <span class="era">${a.era}</span>
+    </div>
+    <div class="mini c"><b>主　題</b><span>${esc(a.mc)}</span></div>
+    <div class="mini p"><b>背　景</b><span>${esc(a.mp)}</span></div>
+   </div>
+   <span class="chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="detail">
+   <div class="detailgrid">
+    <section class="lane c"><h3>主　題</h3><p>${esc(a.c)}</p></section>
+    <section class="lane p"><h3>背　景</h3><p>${esc(a.p)}</p></section>
+   </div>
+   <div class="people">
+    <section><h4>人　物</h4><div class="chips">${chips(a.ppl)}</div></section>
+    <section><h4>舞　台</h4><div class="chips">${chips(a.stg).replace(/class="chip"/g,'class="chip place"')}</div></section>
+    ${a.evt.length?`<section class="evt"><h4>出来事</h4><div class="chips">${chips(a.evt)}</div></section>`:""}
+   </div>
+   <div class="links">
+    <a href="#act-${String(i+1).padStart(2,'0')}-body" class="act-link">第${a.n}幕　${a.title}</a>
+    <span>${a.stories.map(st => `<a href="#${st.id}" class="story-link">${st.t}</a>`).join("、")}</span>
+   </div>
+  </div>
+ </details>
+</section>`).join("");
+
+timeline.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{
+ if(d.open) timeline.querySelectorAll("details").forEach(other=>{if(other!==d)other.open=false;});
+}));
+
+// ---- 文字サイズ（A+ ボタン。標準→大→特大の3段階）----
+const FSZ=[1,1.15,1.3];
+let fszIdx=0;
+try{fszIdx=JSON.parse(localStorage.getItem('ksfz'))||0}catch(x){fszIdx=0}
+function applyFsz(){document.documentElement.style.setProperty('--fsz',FSZ[fszIdx]||1);document.querySelectorAll('.fszbtn').forEach(b=>b.classList.toggle('on',fszIdx>0))}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fsz]');if(!b)return;fszIdx=(fszIdx+1)%FSZ.length;try{localStorage.setItem('ksfz',JSON.stringify(fszIdx))}catch(x){}applyFsz()});
+applyFsz();
+</script>
+<script src="v6-bridge2.js?v=2"></script></body>
+</html>

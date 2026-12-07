@@ -1,0 +1,607 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="/manifest.webmanifest"><meta name="app-version" content="v137-off"><meta name="theme-color" content="#EEEFE6" id="tc"><link rel="icon" type="image/x-icon" href="/icons/favicon.ico"><link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="120x120" href="/icons/apple-touch-icon-120.png"><link rel="apple-touch-icon" sizes="152x152" href="/icons/apple-touch-icon-152.png"><link rel="apple-touch-icon" sizes="167x167" href="/icons/apple-touch-icon-167.png"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><title>「深相」京都案内</title>
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<style>
+:root{--bg:#EEEFE6;--pa:#F5F6ED;--pa2:#FAFBF2;--ink:#2B2F36;--mu:#5C6169;--rl:#D2D4C6;--br:#7a5810;--gr:#4b2a6b;--ls:.3em;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101226;--pa:#202446;--pa2:#2B3058;--ink:#E7E5EF;--mu:#B9B8D4;--rl:#343A66;--br:#E0BB68;--gr:#C9AEE6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101226;--pa:#202446;--pa2:#2B3058;--ink:#E7E5EF;--mu:#B9B8D4;--rl:#343A66;--br:#E0BB68;--gr:#C9AEE6;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:calc(15px*var(--fsz,1))/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{text-align:center;padding:18px 16px 10px;border-bottom:3px double var(--rl);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.lg{letter-spacing:var(--ls);font-size:calc(19px*var(--fsz,1));font-weight:600}.sb{font-size:calc(11px*var(--fsz,1));color:var(--mu);letter-spacing:var(--ls)}
+#net{position:absolute;inset-inline-end:6px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--gr);padding:0;border:0;animation:netblink 1.6s ease-in-out infinite}#net.off{background:var(--mu);animation:none;opacity:.45}
+#hdmanual{position:absolute;inset-inline-end:12px;top:14px;font-size:calc(11px*var(--fsz,1));border:1px solid var(--rl);border-radius:3px;padding:1px 7px;color:var(--mu);background:var(--pa);letter-spacing:.08em;text-decoration:none;line-height:1.5}@keyframes netblink{0%,100%{opacity:1}50%{opacity:.25}}
+#th{position:absolute;inset-inline-start:12px;top:14px;font-size:calc(11px*var(--fsz,1));border:1px solid var(--rl);border-radius:3px;padding:1px 7px;color:var(--mu)}
+#q{width:100%;border:0;border-bottom:1px solid var(--br);background:none;padding:6px 2px;font:inherit;color:inherit;text-align:center;outline:none}
+.qrow{display:flex;align-items:center;gap:4px;max-width:520px;margin:10px auto 0}
+#bmv{font-size:calc(21px*var(--fsz,1));color:var(--mu);-webkit-text-stroke:1px var(--pa);text-shadow:0 0 2px var(--pa);padding:2px 10px;flex:0 0 auto;line-height:1.4}
+#bmv.on{color:#e0a526}
+.ch{display:flex;gap:4px;overflow-x:auto;padding:8px 0 0;justify-content:flex-start;scrollbar-width:none}.ch button{white-space:nowrap;font-size:calc(12px*var(--fsz,1));padding:1px 10px;border:1px solid var(--rl);color:var(--mu)}.ch button.on{background:var(--gr);color:var(--pa);border-color:var(--gr)}
+main{max-width:760px;margin:auto;padding:6px 16px}
+.k0{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 4px;padding-bottom:8px;border-bottom:3px double var(--br)}.k0 b{font-size:calc(24px*var(--fsz,1));letter-spacing:var(--ls);font-weight:600}.k0 span{font-size:calc(12px*var(--fsz,1));color:var(--mu);letter-spacing:var(--ls)}.fszbtn{flex:0 0 auto;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid var(--rl);border-radius:4px;padding:2px 8px;color:var(--mu);background:var(--pa);line-height:1.4;cursor:pointer}.fszbtn:hover{border-color:var(--gr);color:var(--gr)}.fszbtn.on{background:var(--gr);color:var(--pa);border-color:var(--gr)}
+.cd{display:block;position:relative;width:100%;text-align:start;background:var(--pa);border:1px solid var(--rl);padding:10px 14px;margin:10px 0;box-shadow:0 1px 0 var(--rl)}
+.cdw,.sdw{position:relative}
+.bm{color:var(--mu);-webkit-text-stroke:1px var(--pa);text-shadow:0 0 2px var(--pa)}
+.cd .bm,.sd .bm,.cdw>.bm,.sdw>.bm{position:absolute;top:4px;inset-inline-end:8px;font-size:calc(13px*var(--fsz,1));line-height:1;padding:5px;z-index:1}
+.bm.on{color:#e0a526;-webkit-text-stroke:1px var(--pa);text-shadow:0 0 3px #e0a52688}
+.cn{font:11px/1.4 ui-monospace,monospace;color:var(--mu);letter-spacing:.06em}.cd h3{margin:3px 0;font-size:calc(16px*var(--fsz,1));font-weight:600}.cd p{margin:2px 0;font-size:calc(13.5px*var(--fsz,1));color:var(--mu);line-height:1.7}
+.tg{font-size:calc(11px*var(--fsz,1));color:var(--gr);margin-right:8px}.wn{color:var(--ink);font-weight:700}
+.hb{display:inline-block;font-size:calc(10px*var(--fsz,1));line-height:1;padding:2px 5px;margin-right:4px;border-radius:2px;letter-spacing:.05em;vertical-align:middle;color:#fff}.hb.w{background:#8a6d1f}.hb.n{background:#7a2e2e}.hb.c{background:#2e5a7a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hb.w{background:#c9a94f;color:#101226}:root:not([data-theme="light"]) .hb.n{background:#d98a8a;color:#101226}:root:not([data-theme="light"]) .hb.c{background:#7fb3d9;color:#101226}}:root[data-theme="dark"] .hb.w{background:#c9a94f;color:#101226}:root[data-theme="dark"] .hb.n{background:#d98a8a;color:#101226}:root[data-theme="dark"] .hb.c{background:#7fb3d9;color:#101226}
+.hbl{font-size:calc(11.5px*var(--fsz,1));color:var(--mu);margin:6px 0 2px;letter-spacing:.04em}.hbl .hb{margin-right:2px}
+.scl{display:inline-block;font-size:calc(11px*var(--fsz,1));padding:0 8px;margin:0 6px 2px 0;border-radius:2px;letter-spacing:.06em;vertical-align:middle;border:0;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--pa);border-top:1px solid var(--rl);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6;font:15px/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+nav button{flex:1;padding:10px 0;font-size:calc(13px*var(--fsz,1));font-weight:600;letter-spacing:var(--ls);color:var(--mu);line-height:1.5}nav button.on{color:var(--br);border-top:3px solid var(--br);margin-top:-1px}nav a.nvsc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;font-size:calc(13px*var(--fsz,1));font-weight:600;letter-spacing:var(--ls);color:var(--mu);text-decoration:none;line-height:1.5}nav a.nvsc i{font-style:normal;font-size:calc(11px*var(--fsz,1));font-weight:600;letter-spacing:.05em}nav a.nvsc i,nav button i{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+nav button i{display:block;font-style:normal;font-size:calc(11px*var(--fsz,1));font-weight:600;letter-spacing:.05em}
+#rd{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:1000;transform:translateY(102%);transition:transform .25s;padding:env(safe-area-inset-top,0px) 0 calc(24px + env(safe-area-inset-bottom,0px))}#rd.o{transform:none}
+.rb{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--rl);font-size:calc(13px*var(--fsz,1));z-index:2}
+.ar{max-width:640px;margin:auto;padding:16px 20px 40px}.ar h1{font-size:calc(26px*var(--fsz,1));line-height:1.4;margin:6px 0 4px;font-weight:600}
+.le{font-size:calc(16px*var(--fsz,1));border-top:1px solid var(--br);border-bottom:1px solid var(--rl);padding:12px 0;margin:14px 0}
+.ar h2{font-size:calc(12px*var(--fsz,1));letter-spacing:var(--ls);color:var(--br);margin:26px 0 4px;font-weight:600;border-bottom:1px solid var(--rl)}.ar p{margin:6px 0}
+.ar a{color:var(--gr)}
+.ac{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.ac button{border:1px solid var(--mu);padding:3px 12px;font-size:calc(13px*var(--fsz,1));border-radius:999px;background:var(--pa)}
+.go{display:block;margin:14px auto 2px;border:1px solid var(--gr);color:var(--gr);padding:8px 22px;letter-spacing:var(--ls)}.go:hover{background:var(--gr);color:var(--pa)}
+/* 幕・物語のインデックス（kyoto-index-v6.html ベース） */
+.scIdx{max-width:680px;margin:auto}
+.scIdx .p2head{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px}
+.scIdx .p2head b{font:700 15px "Yu Mincho",YuMincho,serif;letter-spacing:.1em}
+.scIdx .p2head span{font-size:calc(10px*var(--fsz,1));color:var(--mu)}
+.scIdx .timeline{position:relative}
+.scIdx .act{position:relative;padding-left:34px;margin:0 0 12px}
+.scIdx .vertical-act{position:absolute;left:0;top:0;bottom:0;width:31px;background:var(--band,#888);border-radius:8px 0 0 8px;display:flex;align-items:flex-start;justify-content:center;padding:12px 0;z-index:1}
+.scIdx .vertical-act span{writing-mode:vertical-rl;text-orientation:upright;font-family:"Yu Mincho",YuMincho,serif;font-size:calc(13px*var(--fsz,1));font-weight:700;color:#fff;letter-spacing:.15em}
+.scIdx details{border:1px solid var(--rl);border-radius:8px;background:var(--pa);overflow:hidden;box-shadow:0 1px 3px #0001}
+.scIdx summary{list-style:none;cursor:pointer;padding:12px 12px 12px 14px;display:flex;align-items:flex-start;gap:10px;background:var(--pa)}
+.scIdx summary::-webkit-details-marker{display:none}
+.scIdx .summary-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.scIdx .row-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:4px;margin-bottom:2px}
+.scIdx .row-head .acttitle{font-weight:700;font-size:calc(15px*var(--fsz,1));font-family:"Yu Mincho",YuMincho,serif;color:var(--ink);white-space:nowrap}
+.scIdx .row-head .era{font-size:calc(11px*var(--fsz,1));color:var(--mu);white-space:nowrap}
+.scIdx .row-head .divider{color:var(--rl);font-size:calc(11px*var(--fsz,1))}
+.scIdx .diagram{position:relative;width:26px;height:26px;display:flex;align-items:center;justify-content:center;margin-right:2px;flex-shrink:0}
+.scIdx .d-crown,.scIdx .d-sword{border-radius:50%;position:absolute;box-sizing:border-box}
+.scIdx .d-crown{background:#d4af37}
+.scIdx .d-sword{background:#c93a40}
+.scIdx .dia-1 .d-crown{width:22px;height:22px}
+.scIdx .dia-1 .d-sword{display:none}
+.scIdx .dia-2 .d-crown{width:22px;height:22px}
+.scIdx .dia-2 .d-sword{width:10px;height:10px;bottom:3px;border:1.5px solid var(--pa);z-index:2}
+.scIdx .dia-3{display:flex;flex-direction:row;gap:2px}
+.scIdx .dia-3 .d-crown,.scIdx .dia-3 .d-sword{position:static;width:14px;height:14px}
+.scIdx .dia-4 .d-sword{width:22px;height:22px}
+.scIdx .dia-4 .d-crown{width:10px;height:10px;border:1.5px solid var(--pa);z-index:2}
+.scIdx .dia-5 .d-sword{width:20px;height:20px;bottom:1px}
+.scIdx .dia-5 .d-crown{width:10px;height:10px;top:1px;border:1.5px solid var(--pa);z-index:2}
+.scIdx .dia-6 .d-crown{width:20px;height:20px;top:1px}
+.scIdx .dia-6 .d-sword{width:10px;height:10px;bottom:1px;border:1.5px solid var(--pa);z-index:2}
+@media(max-width:400px){.scIdx .diagram{width:22px;height:22px}.scIdx .dia-1 .d-crown{width:18px;height:18px}.scIdx .dia-2 .d-crown{width:18px;height:18px}.scIdx .dia-2 .d-sword{width:9px;height:9px;bottom:2px}.scIdx .dia-3 .d-crown,.scIdx .dia-3 .d-sword{width:12px;height:12px}.scIdx .dia-4 .d-sword{width:18px;height:18px}.scIdx .dia-4 .d-crown{width:9px;height:9px}.scIdx .dia-5 .d-sword{width:16px;height:16px}.scIdx .dia-5 .d-crown{width:9px;height:9px}.scIdx .dia-6 .d-crown{width:16px;height:16px}.scIdx .dia-6 .d-sword{width:9px;height:9px}}
+.scIdx .mini{font-size:calc(11.5px*var(--fsz,1));line-height:1.45;padding:7px 10px;border-radius:5px;display:flex;align-items:flex-start;gap:6px}
+.scIdx .mini.c{background:color-mix(in srgb,var(--band) 12%,var(--pa))}
+.scIdx .mini.p{background:color-mix(in srgb,var(--band) 6%,var(--pa))}
+.scIdx .mini b{flex:0 0 58px;font-size:calc(10.5px*var(--fsz,1));letter-spacing:.02em;font-weight:700;margin-top:1px;color:var(--band)}
+.scIdx .mini span{flex:1;min-width:0;word-break:break-word}
+.scIdx .chevron{color:var(--mu);font-size:calc(18px*var(--fsz,1));transition:transform .15s;margin-top:2px;flex-shrink:0}
+.scIdx details[open] .chevron{transform:rotate(180deg)}
+.scIdx .detail{border-top:1px solid var(--rl);padding:14px;background:var(--pa2)}
+.scIdx .detailgrid{display:grid;gap:12px}
+.scIdx .lane{border-radius:6px;padding:12px}
+.scIdx .lane.c{background:color-mix(in srgb,var(--band) 12%,var(--pa))}
+.scIdx .lane.p{background:color-mix(in srgb,var(--band) 6%,var(--pa))}
+.scIdx .lane h3{font-size:calc(12px*var(--fsz,1));margin:0 0 6px;font-weight:700;color:var(--band)}
+.scIdx .lane p{font-size:calc(12.5px*var(--fsz,1));line-height:1.65;margin:0;color:var(--ink)}
+.scIdx .people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.scIdx .people h4{font-size:calc(10.5px*var(--fsz,1));color:var(--mu);font-weight:600;margin:0 0 7px;letter-spacing:.03em}
+.scIdx .chips{display:flex;flex-wrap:wrap;gap:5px}
+.scIdx .chip{font-size:calc(11px*var(--fsz,1));border:1px solid var(--rl);background:var(--bg);border-radius:4px;padding:4px 7px;line-height:1.4}
+.scIdx .links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;border-top:1px dashed var(--rl);margin-top:16px;padding-top:12px;color:var(--mu);font-size:calc(11px*var(--fsz,1));font-weight:600}
+.scIdx .links .story-link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rl);padding-bottom:1px;cursor:pointer}
+.scIdx .links .story-link:active{color:var(--band)}
+.scIdx .footnote{font-size:calc(10px*var(--fsz,1));color:var(--mu);line-height:1.6;margin:15px 2px 0}
+.scIdx .ci{border-top:1px solid var(--rl);margin-top:8px;padding-top:2px}
+.scIdx .ci>button{display:flex;justify-content:space-between;align-items:baseline;width:100%;text-align:start;padding:6px 0;font-size:calc(14px*var(--fsz,1));font-weight:600}
+.scIdx .ci>button i{font-style:normal;font-size:calc(12px*var(--fsz,1));color:var(--mu);font-weight:400}
+.scIdx .ci>p{display:none;margin:0 0 8px;font-size:calc(13.5px*var(--fsz,1));color:var(--mu)}
+.scIdx .ci.o>p{display:block}
+.scIdx .spH{display:flex;justify-content:space-between;align-items:baseline;width:100%;text-align:start;padding:8px 0 2px;font-size:calc(13px*var(--fsz,1));color:var(--br);letter-spacing:var(--ls);border-top:1px solid var(--rl);margin-top:10px}
+.scIdx .spH i{font-style:normal;font-size:calc(11px*var(--fsz,1));color:var(--mu)}
+.scIdx .spB{display:none;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.scIdx .spB.o{display:flex}
+.scIdx .spB button{border:1px solid var(--mu);padding:3px 12px;font-size:calc(13px*var(--fsz,1));border-radius:999px;background:var(--pa)}
+.scIdx .spD{display:none;background:var(--bg);border:1px solid var(--rl);margin:8px 0;padding:10px 12px}
+.scIdx .spD.o{display:block}
+.scIdx .spD .sd2{display:block;width:100%;text-align:start;padding:8px 0;border-bottom:1px solid var(--rl)}
+.scIdx .spD .sd2:last-child{border-bottom:0}
+.scIdx .spD .sd2 h5{margin:0;font-size:calc(14px*var(--fsz,1));font-weight:600}
+.scIdx .spD .sd2 p{margin:2px 0 0;font-size:calc(12.5px*var(--fsz,1));color:var(--mu);line-height:1.6}
+.scIdx .spD .sd2 .cn{margin-top:2px}
+.scIdx .spN{display:flex;margin:8px 0 2px;border:1px solid var(--rl)}
+.scIdx .spN button{flex:1;padding:6px 0;font-size:calc(12px*var(--fsz,1));letter-spacing:.1em;color:var(--mu);border-inline-start:1px solid var(--rl)}
+.scIdx .spN button:first-child{border-inline-start:0}
+.scIdx .spN button.on{background:var(--gr);color:var(--pa)}
+@media(min-width:600px){.scIdx .detailgrid{grid-template-columns:1fr 1fr}.scIdx .lane{min-height:100%}}
+@media(max-width:400px){.scIdx .act{padding-left:28px}.scIdx .vertical-act{width:25px;padding:10px 0}.scIdx .vertical-act span{font-size:calc(12px*var(--fsz,1))}}
+.sd{display:block;position:relative;width:100%;text-align:start;background:var(--pa);border:1px solid var(--rl);border-inline-start:4px solid var(--br);padding:10px 14px;margin:8px 0}
+.sdwrap{position:relative}
+.sdwrap>.maplink{position:absolute;inset-inline-end:0;bottom:0;display:inline-flex;align-items:center;gap:3px;font-size:calc(11px*var(--fsz,1));line-height:1.2;color:#fff;text-decoration:none;white-space:nowrap;background:var(--br);border:0;border-radius:3px 0 3px 0;padding:2px 8px;z-index:1}
+.sdwrap>.maplink .ma{font-size:calc(11px*var(--fsz,1));line-height:1}
+.sdwrap>.maplink:hover{background:var(--gr)}
+#md{font:11px ui-monospace,monospace;color:var(--mu);border:1px solid var(--rl);border-radius:3px;padding:1px 4px;background:var(--pa);margin-inline-start:10px;vertical-align:middle}
+.ar h1 .bm{position:static;font-size:calc(18px*var(--fsz,1));vertical-align:middle;margin-inline-start:10px;padding:2px 6px}
+.rw{font-size:calc(13px*var(--fsz,1));letter-spacing:var(--ls);color:var(--br);margin:22px 0 6px;display:flex;justify-content:space-between;border-bottom:1px solid var(--rl)}
+#map{position:absolute;inset:0}
+.leaflet-container{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.leaflet-interactive{cursor:pointer}
+.leaflet-tooltip{pointer-events:none}
+@keyframes kst-pin-focus{0%,100%{stroke-width:1.5;stroke-opacity:1}50%{stroke-width:5;stroke-opacity:.25}}
+path.kst-pin-focus{animation:kst-pin-focus 1s ease-in-out 3}
+#navup{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:1001;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 18px;font-size:calc(12px*var(--fsz,1));letter-spacing:.1em;opacity:.82;box-shadow:0 2px 8px #0004}
+.kw{text-decoration:underline dotted var(--br);text-underline-offset:4px;cursor:pointer}
+#sel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:1002;display:none;user-select:none;-webkit-user-select:none}#sel.o{display:block}#sel button{background:var(--gr);color:var(--pa);border-radius:999px;padding:8px 18px;font-size:calc(14px*var(--fsz,1));box-shadow:0 2px 10px #0005}
+#lk{position:fixed;inset-inline:0;bottom:0;max-height:72vh;overflow:auto;background:var(--pa);border-top:3px double var(--br);padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:1003;transform:translateY(105%);transition:transform .2s}#lk.o{transform:none}
+.lh{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(17px*var(--fsz,1))}.wk{margin:8px 0;font-size:calc(14px*var(--fsz,1))}.wk p{margin:4px 0}#ll a{display:inline-block;margin:4px 14px 4px 0;color:var(--gr)}
+/* 現在地マーク: 人型アイコン + 脈動リング（Google Maps風） */
+@keyframes kst-pulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(2.2);opacity:0}100%{transform:scale(2.2);opacity:0}}
+.kst-me-ring{position:absolute;left:0;top:0;background:#2b6cb0;border-radius:50%;width:26px;height:26px;animation:kst-pulse 2s ease-out infinite;pointer-events:none}
+.kst-me{display:flex;align-items:center;justify-content:center;width:22px;height:22px;background:#2b6cb0;border:2.5px solid #fff;border-radius:50%;box-shadow:0 1px 5px #0006}
+.kst-me svg{width:12px;height:12px;fill:#fff}
+.leaflet-container{font:inherit}
+.nt{font-size:calc(12px*var(--fsz,1));color:var(--mu);text-align:center;margin:8px 0}
+.rl2{display:block;width:100%;text-align:start;border:1px solid var(--rl);border-radius:4px;margin:5px 0;padding:8px 12px;background:var(--pa);font-size:calc(14px*var(--fsz,1))}
+#mm{width:100%;min-height:96px;border:1px solid var(--rl);border-radius:4px;background:var(--pa);color:var(--ink);font:14px/1.7 inherit;padding:8px 10px;resize:vertical}
+#mu{font-size:calc(11px*var(--fsz,1));color:var(--mu);margin:2px 0 0}
+.lk a{margin-inline-end:14px;color:var(--gr);font-size:calc(14px*var(--fsz,1))}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(106px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:20px;font-size:calc(13px*var(--fsz,1));z-index:1004;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}#tt.o{opacity:1}
+/* スナックバー（起動時告知） */
+#snack{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 128px);z-index:1005;background:color-mix(in srgb,var(--ink) 78%,transparent);color:var(--bg);padding:8px 18px;border-radius:14px;font-size:calc(12.5px*var(--fsz,1));letter-spacing:.05em;opacity:0;pointer-events:none;transition:opacity .3s;text-align:center;line-height:1.6;box-shadow:0 2px 10px #0003}
+#snack.o{opacity:1;pointer-events:auto}
+/* インフォメーション（史実と伝承） */
+#memoex{position:absolute;inset-inline-end:12px;top:44px;font-size:calc(11px*var(--fsz,1));border:1px solid var(--rl);border-radius:3px;padding:1px 7px;color:var(--mu);background:var(--pa);letter-spacing:.08em}
+#maplnk{position:absolute;inset-inline-start:12px;top:44px;font-size:calc(11px*var(--fsz,1));border:1px solid var(--rl);border-radius:3px;padding:1px 7px;color:var(--mu);background:var(--pa);letter-spacing:.08em}
+#info{flex:0 0 auto;font-size:calc(18px*var(--fsz,1));line-height:1;border:1px solid var(--rl);border-radius:50%;width:28px;height:28px;color:var(--mu);background:var(--pa)}
+#ab{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 118px);z-index:1006;width:min(92vw,420px);background:color-mix(in srgb,var(--pa) 96%,transparent);border:1px solid var(--rl);border-radius:8px;padding:14px 16px;font-size:calc(13px*var(--fsz,1));line-height:1.75;box-shadow:0 4px 18px #0006;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(4px)}
+#ab.o{opacity:1;pointer-events:auto}
+#ab h3{margin:0 0 6px;font-size:calc(14px*var(--fsz,1))}
+#ab ul{margin:6px 0;padding-left:18px}
+#ab li{margin:3px 0}
+#ip{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 118px);z-index:1006;width:min(92vw,420px);background:color-mix(in srgb,var(--pa) 96%,transparent);border:1px solid var(--rl);border-radius:8px;padding:14px 16px;font-size:calc(13px*var(--fsz,1));line-height:1.75;box-shadow:0 4px 18px #0006;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(4px)}
+#ip.o{opacity:1;pointer-events:auto}
+#ip h3{margin:0 0 8px;font-size:calc(14px*var(--fsz,1));color:var(--br);letter-spacing:.05em}
+#ip p{margin:4px 0}
+#ip b{color:var(--br)}
+#ip ul{margin:6px 0 0;padding-inline-start:1.2em}
+#ip li{margin:6px 0}
+</style></head><body>
+<header><button id="th">自動</button><div class="lg" id="aboutlnk" title="このアプリについて（ABOUT）" style="cursor:pointer">「深相」京都案内</div><div class="sb">京の景色、その裏側</div><button id="net"></button><a id="hdmanual" href="/manual" title="マニュアル（使い方ガイド）を開く">手引</a><button id="maplnk" title="地図（位置関係）を開く">位置情報</button><button id="memoex" title="メモを書き出す（共有・コピー）">MEMO</button><div class="qrow"><button id="bmv" title="ブックマーク一覧">★</button><input id="q" autocomplete="off" placeholder="検索（例：東寺 空海）"><button id="info" title="史実と伝承について">ℹ</button></div><div class="ch" id="ch"></div></header>
+<div id="snack">※本アプリは、<br>史実と伝承を区別して記載しています。</div>
+<div id="ab"><h3>「深相」京都案内 — ABOUT</h3><p>千年の都には無数の歴史解釈や学説が存在します。ここでご紹介するのは、学術的な定説を競うものではなく、残された遺構や文献、そして街に伝わる伝承を手がかりに、独自の視点から描いた「街歩きのための物語（ひとつの補助線）」です。</p><p>史実の重みと伝承のロマンをそれぞれ大切にしながら、見慣れた風景の背後にある物語を紐解きます。このガイドをきっかけに、足元の歴史の地層を巡る旅をお楽しみいただければ幸いです。</p><p class="cn">史実と伝承を区別して記載しています。地図タイルは国土地理院（通信必要）。データは端末内に保存され、オフラインでも閲覧できます。</p><p style="margin:10px 0 0"><button id="ccache" style="font-size:calc(11px*var(--fsz,1));border:1px solid var(--rl);border-radius:3px;padding:4px 10px;color:var(--mu);background:var(--pa);letter-spacing:.06em;cursor:pointer">キャッシュを消去して再読み込み</button><span class="cn" style="margin-inline-start:8px">起動しない場合のみお使いください</span></p></div><div id="ip"><h3>この物語の「史実」と「伝承」について</h3><p>京都の歴史を誠実にお届けするため、本アプリでは情報元を2つに区別しています。</p><ul><li><b>1. 史実（文献・公式記録）</b><br>事実として認定されている出来事です。断定的な表現で記載しています。</li><li><b>2. 伝承（歴史を彩る逸話）</b><br>確実な証拠はないものの、語り継がれてきた物語です。イベントには<b>「要確認」</b>マークを、本文では<b>「〜とされている」</b>等の表現を用いています。</li></ul></div>
+<main id="m"><p class="nt">読み込み中…</p></main>
+<nav><button data-v="goju" class="on">名所<i>索引</i></button><button data-v="cat">事柄<i>年代別</i></button><a href="./index-v6" class="nvsc">背景<i>物語</i></a><a href="/art" class="nvsc">美術<i>工芸史</i></a><a href="/figures" class="nvsc">人物<i>索引</i></a></nav>
+<div id="rd"></div><div id="tt"></div><div id="sel"></div><div id="lk"></div><button id="navup" hidden>目次 ▲</button>
+<script src="/vendor/leaflet/leaflet.js" defer></script>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c]));
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(x){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}};
+let SP=[],EV=[],SC=[],ST=[],CI=[],INTRO={},LAY=[],SX={},AL=[],IDX=[];
+const S={v:'goju',q:'',em:'',row:'',th:ls('kst','auto'),near:false,pos:null,memo:ls('ksm',{}),bm:new Set(ls('ksb',[])),bmv:false};
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const bmBtn=id=>`<button class="bm${S.bm.has(id)?' on':''}" data-bm="${id}" title="ブックマーク">★</button>`;
+const ROWS=['あ行','か行','さ行','た行','な行','は行','ま行','や行','ら行','わ行'];
+const ER=['先史〜古墳','飛鳥・奈良','平安','鎌倉','室町・戦国','安土桃山','江戸','幕末','明治〜昭和','平成・令和'];
+const SCC={SC1:['#1F4E89','#ffffff'],SC2:['#9E2B3C','#ffffff'],SC3:['#2E7D6F','#ffffff'],SC4:['#E0A526','#14120f'],SC5:['#B04A74','#ffffff'],SC6:['#D9702B','#14120f']};
+const scById=id=>SC.find(x=>x.id===id),stById=id=>ST.find(x=>x.id===id),spById=id=>SP.find(x=>x.id===id),evById=id=>EV.find(x=>x.id===id);
+const scLab=id=>{const c=SCC[id]||['#888','#fff'],s=scById(id);return `<button class="scl" data-sc="${id}" style="background:${c[0]};color:${c[1]}">第${s?s.no:'?'}幕 ${e(s?s.name:id)}</button>`};
+const vr=w=>{const o=new Set([w]);AL.forEach(g=>{if(g.some(m=>m.toLowerCase()===w||(w.length>1&&m.toLowerCase().includes(w))))g.forEach(m=>o.add(m.toLowerCase()))});return[...o]};
+const qs=()=>S.q.toLowerCase().split(/\s+/).filter(Boolean);
+const evFull=x=>x._f||(x._f=[x.id,x.t,x.em,x.pl,x.ev,x.s,(x.th||[]).join(' '),SX[x.id]||''].join(' ').toLowerCase());
+const spFull=x=>x._f||(x._f=[x.id,x.n,x.ne,x.yomi,x.heritage,x.era,x.year,(x.desc||[]).map(d=>d.t).join(' ')].join(' ').toLowerCase());
+const hitE=x=>qs().every(w=>vr(w).some(v=>evFull(x).includes(v)))&&(!S.em||x.em===S.em);
+const hitS=x=>qs().every(w=>vr(w).some(v=>spFull(x).includes(v)))&&(!S.row||x.row===S.row);
+const dist=(a,b,c,d)=>{const r=Math.PI/180,p=(c-a)*r,q=(d-b)*r,h=Math.sin(p/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(q/2)**2;return 12742000*Math.asin(Math.sqrt(h))};
+function toast(m){const o=$('#tt');o.textContent=m;o.classList.add('o');clearTimeout(toast.h);toast.h=setTimeout(()=>o.classList.remove('o'),2500)}
+// ---- WEBアクセス（スポット・出来事の詳細ページ最下段。京都文庫の調べるリンクを移植）----
+function webLinks(q, lat, lon, official){
+if(S.off)return'<span class="cn">オフラインのためリンクを利用できません</span>';
+const qq=encodeURIComponent(q),A=(h,l)=>`<a target="_blank" rel="noopener" href="${h}">${l}</a>`,g=d=>`https://www.google.com/search?q=${qq}+site:${d}`;
+const mp=(lat!=null&&lon!=null)?`https://www.google.com/maps/search/?api=1&query=${lat},${lon}`:`https://www.google.com/maps/search/?api=1&query=${qq}+京都`;
+return (official?A(official,'公式'):'')+A('https://ja.wikipedia.org/w/index.php?search='+qq,'Wikipedia')+A(g('kunishitei.bunka.go.jp'),'国指定文化財等DB')+A(g('online.bunka.go.jp'),'文化遺産オンライン')+A('https://cir.nii.ac.jp/all?q='+qq,'CiNii')+A(mp,'地図');
+}
+// ---- 調べる（選択語検索。terms.json があれば用語ハイライトも有効化）----
+let TM={};
+const yr=x=>{const s=String((x&&x.t)||''),m=s.match(/(\d{3,4})年/);if(m)return[m[1]+'年',m[1]+'年 ヨーロッパ 世界の出来事'];const c=s.match(/(\d{1,2})世紀/);return c?[c[1]+'世紀',c[1]+'世紀 ヨーロッパ 出来事']:null};
+async function wiki(w){const el=$('#wk');if(!el)return;el.textContent='…';try{const r=await fetch('https://ja.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w));if(r.ok){const j=await r.json();if(j.type!=='disambiguation'){const u=(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||'';el.innerHTML=`<p><b>${e(j.title)}</b>${j.description?' ・ '+e(j.description):''}</p><p>${e(j.extract||'')}</p><p class="cn"><a target="_blank" rel="noopener" href="${e(u)}">Wikipedia</a>（CC BY-SA）</p>`;return}}
+const o=await fetch('https://ja.wikipedia.org/w/api.php?action=opensearch&search='+encodeURIComponent(w)+'&limit=6&format=json&origin=*'),k=await o.json(),ts=(k[1]||[]).filter(n=>n!==w);el.innerHTML=ts.length?`<p class="cn">候補（タップでWikipediaへ）</p>`+`<a class="rl2" target="_blank" rel="noopener" href="https://ja.wikipedia.org/wiki/${encodeURIComponent(w)}">${e(w)}（曖昧さ回避）</a>`+ts.map(n=>`<a class="rl2" target="_blank" rel="noopener" href="https://ja.wikipedia.org/wiki/${encodeURIComponent(n)}">${e(n)}</a>`).join(''):`<p class="cn">Wikipediaに該当項目が見つかりませんでした</p>`}catch(x){el.textContent='取得できませんでした'}}
+function look(w,ty,q){if(!w)return;const id=$('#rd').dataset.id,x=id&&id[0]==='K'?evById(id):null,qq=encodeURIComponent(q||w),A=(h,l)=>`<a target="_blank" rel="noopener" href="${h}">${l}</a>`,g=d=>`https://www.google.com/search?q=${qq}+site:${d}`,yv=yr(x);
+let h=A('https://www.google.com/search?q='+qq,'Googleで調べる');if(ty==='建築・様式'||ty==='地名')h+=A(g('kunishitei.bunka.go.jp'),'国指定文化財等DB');if(ty==='人物'||ty==='事項'||ty==='選択')h+=A('https://cir.nii.ac.jp/all?q='+qq,'CiNii');
+if(ty==='地名'||ty==='建築・様式'||ty==='選択')h+=A('https://www.google.com/maps/search/?api=1&query='+qq,'地図');if(yv)h+=A('https://ja.wikipedia.org/wiki/'+encodeURIComponent(yv[0]),'同年の世界')+A('https://www.google.com/search?q='+encodeURIComponent(yv[1]),'同時代の西洋');
+const b=$('#lk');b.innerHTML=`<div class="lh"><b>${e(w)}</b> <span class="cn">${e(ty||'')}</span><button data-lkx>×</button></div><div id="wk" class="wk"></div><div id="ll">${S.off?'':h}</div>`;b.classList.add('o');if(S.off)$('#wk').textContent='オフラインです。通信が戻ったらもう一度お試しください';else wiki(w)}
+document.addEventListener('selectionchange',()=>{const g=getSelection(),tx=g?String(g).trim():'',a=document.querySelector('#rd.o .ar')||document.querySelector('main'),ok=tx.length>=2&&tx.length<=30&&g.anchorNode&&a&&(a.contains(g.anchorNode)||a===g.anchorNode)&&!$('#lk').classList.contains('o');S.sel=ok?tx:'';const b=$('#sel');if(ok){b.innerHTML=`<button>調べる：「${e(tx)}」</button>`;b.classList.add('o')}else b.classList.remove('o')});
+$('#sel').addEventListener('pointerdown',ev=>{ev.preventDefault();if(S.sel){look(S.sel,'選択','');const g=getSelection();if(g)g.removeAllRanges();$('#sel').classList.remove('o')}});
+const rx=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(h,id){const L=TM[id]||[];if(!L.length)return h;const m={};L.forEach(a=>{m[e(a[0])]=a});const ks=Object.keys(m).sort((a,b)=>b.length-a.length);return h.replace(new RegExp(ks.map(rx).join('|'),'g'),w=>{const a=m[w];return `<span class="kw" data-w="${e(a[0])}" data-ty="${e(a[1]||'')}">${w}</span>`})}
+// 端末内の保存分（Service Workerのキャッシュ）を即座に返し、ネットは裏で更新。保存がなければネット（msで見切り）
+// SW に毎回キャッシュ名を問い合わせる（kyoto-library 方式）。旧キャッシュが残っても最新版を取得する
+let DC=null;
+const dataCache=async()=>{try{const r=await Promise.race([navigator.serviceWorker.ready,new Promise((_,ng)=>setTimeout(()=>ng(new Error('t')),2500))]);const p=new MessageChannel();const n=await new Promise(y=>{p.port1.onmessage=ev=>y(ev.data);r.active.postMessage('cacheName',[p.port2]);setTimeout(()=>y(null),1500)});if(n)DC=n}catch(x){}return caches.open(DC||'kst-data').catch(()=>null)};
+const jf=async(u,ms)=>{const c=await dataCache();
+// キャッシュ優先で即起動し、正本（ネットワーク）は裏で取得してキャッシュを更新する。
+// キャッシュが無い／壊れている場合のみ、正本を直接取得する（起動をブロックしない）。
+const net=fetch(u).then(r=>{if(r.ok&&c)c.put(u,r.clone()).catch(()=>{});return r}).catch(()=>null);
+const hit=c?await c.match(u).catch(()=>null):null;
+if(hit){
+const j=await hit.json().catch(()=>null);
+if(j!=null)return j;
+// キャッシュ内のデータが壊れている（パース失敗）→ 自動削除して正本取得に任せる
+try{await c.delete(u)}catch(x){}
+}
+const r=await Promise.race([net,new Promise(y=>setTimeout(()=>y(null),ms||8000))]).catch(()=>null);
+if(r&&r.ok)return r.json().catch(()=>null);
+return null};
+// ---- テーマ ----
+const THL={auto:'自動',light:'ライト',dark:'ダーク'};
+const dark=()=>S.th==='dark'||(S.th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+function applyTh(){if(S.th==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=S.th;$('#tc').content=dark()?'#101226':'#EEEFE6';$('#th').textContent=THL[S.th]}
+$('#th').addEventListener('click',()=>{S.th=S.th==='auto'?'light':S.th==='light'?'dark':'auto';sv('kst',S.th);applyTh()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTh);
+// ---- 通信状態 ----
+S.off=!navigator.onLine;const ui=()=>{$('#net').title=S.off?'オフライン':'通信中';$('#net').classList.toggle('off',S.off)};
+addEventListener('online',()=>{S.off=false;ui()});addEventListener('offline',()=>{S.off=true;ui()});
+// ---- 年代別 ----
+function evCard(x){const spots=(x.spots||[]).map(id=>spById(id)).filter(Boolean);
+return `<div class="cdw"><button class="cd" data-o="${x.id}" data-era="${e(x.em)}"><div class="cn">K-${x.id.slice(1)} ／ ${e(x.em)} ／ ${(x.th||[])[0]||'—'}</div><h3>${e(x.pl||x.ev)}</h3><p>${e(x.s)}</p>${(x.sc||[]).map(scLab).join('')}${spots.length?`<div class="cn" style="margin-top:4px">名所：${spots.map(s=>e(s.n)).join('・')}</div>`:''}${x.cf==='要確認'?'<span class="tg wn">要確認</span>':''}</button>${bmBtn(x.id)}</div>`}
+function renderCat(){const L=EV.filter(hitE);
+$('#ch').innerHTML=['',...ER].map(v=>`<button data-e="${v}" class="${S.em===v?'on':''}">${v||'すべて'}</button>`).join('');
+$('#m').innerHTML=`<div class="k0"><b>事柄・年代別</b><span>出来事 ・ ${L.length}</span><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div>`+(L.map(evCard).join('')||'<p class="nt">該当する出来事がありません</p>')}
+// ---- 五十音 ----
+// 格付けバッジ: WH=世界遺産 NT=国宝 CP=重要文化財
+const hbBadges=x=>(x.wh?'<span class="hb w" title="世界遺産">WH</span>':'')+(x.nt?'<span class="hb n" title="国宝">NT</span>':'')+(x.cp?'<span class="hb c" title="重要文化財">CP</span>':'');
+function spCard(x){const dm=(S.near&&S.pos&&x.lat!=null)?dist(S.pos[0],S.pos[1],x.lat,x.lon):null;const maps=x.lat!=null?`<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lon}" target="_blank" rel="noopener" aria-label="Googleマップで開く"><span class="ml">地図</span><span class="ma">↗</span></a>`:'';return `<div class="sdw"><div class="sdwrap"><button class="sd" data-s="${x.id}"><div class="cn">${x.id} ・ ${e(x.heritage)}${hbBadges(x)}${dm!=null?` ・ ${dm<1000?Math.round(dm/10)*10+'m':(dm/1000).toFixed(1)+'km'}`:''}${(S.memo[x.id]||{}).t?' ・ <span class="tg">メモ</span>':''}</div><h3>${e(x.n)}</h3><p>${e(x.era)}${x.year?' ・ '+e(x.year):''}</p>${(x.sc||[]).map(scLab).join('')}</button>${maps}</div>${bmBtn(x.id)}</div>`}
+function renderGoju(){let L=SP.filter(hitS).slice();
+if(S.near&&S.pos){L=L.filter(x=>x.lat!=null).sort((a,b)=>dist(S.pos[0],S.pos[1],a.lat,a.lon)-dist(S.pos[0],S.pos[1],b.lat,b.lon))}else L.sort((a,b)=>a.yomi.localeCompare(b.yomi,'ja'));
+$('#ch').innerHTML=`<button data-near class="${S.near?'on':''}">現在地から</button>`+ROWS.map(v=>`<button data-r="${v}" class="${S.row===v?'on':''}">${v[0]}</button>`).join('');
+let h=`<div class="k0"><b>名所・索引</b><span>${S.near?'現在地から近い順 ・ ':''}名所 ・ ${L.length}</span><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div>`;
+if(!S.q&&!S.near)h+=`<div class="hbl"><span class="hb w">WH</span>＝世界遺産 <span class="hb n">NT</span>＝国宝 <span class="hb c">CP</span>＝重要文化財</div>`;
+if(S.q||S.near)h+=L.map(spCard).join('');
+else ROWS.forEach(rw=>{const a=L.filter(x=>x.row===rw);if(!a.length)return;h+=`<div class="rw" id="rw-${rw[0]}"><span>${rw}</span><span>${a.length}</span></div>`+a.map(spCard).join('')});
+$('#m').innerHTML=h||'<p class="nt">該当する名所がありません</p>'}
+// ---- 幕・物語 ----
+const paras=t=>String(t||'').split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${e(s)}</p>`).join('');
+function renderSc(){const q=qs();
+$('#ch').innerHTML='';
+const spHit=x=>!q.length||q.every(w=>vr(w).some(v=>spFull(x).includes(v)));
+const scHit=c=>!q.length||q.every(w=>vr(w).some(v=>[c.id,c.no+'幕',c.name,c.era,c.lead1,c.lead2,c.conceptH,c.concept,c.bgH,c.bg,c.concl].join(' ').toLowerCase().includes(v)));
+const stHit=st=>!q.length||q.every(w=>vr(w).some(v=>[st.id,'物語'+st.no,st.name,st.sub,st.lead1,st.lead2,st.body,st.aha,st.who].join(' ').toLowerCase().includes(v)));
+let h=`<div class="k0"><b>背景・物語</b><span>全6幕 ・ 物語10</span><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div><div class="scIdx"><div class="p2head"><b>目録</b><span>指で触れて詳細を開く</span></div><div class="timeline">`;
+let any=false;
+IDX.forEach((a,i)=>{const c=SC[i];if(!c)return;
+const spots=SP.filter(x=>(x.sc||[]).includes(c.id)&&spHit(x));
+const stories=ST.filter(x=>x.sc===c.id&&stHit(x));
+if(!scHit(c)&&!spots.length&&!stories.length)return;
+any=true;
+const col=SCC[c.id]||['#888','#fff'];
+const cis=CI.filter(x=>x.sc===c.id);
+const dia=a.dia||(i+1);
+h+=`<section class="act" id="act-${String(i+1).padStart(2,'0')}" style="--band:${col[0]}">
+<div class="vertical-act"><span>第${a.n}幕</span></div>
+<details${q.length?' open':''}>
+<summary><div class="summary-content">
+<div class="row-head"><div class="diagram dia-${dia}" aria-hidden="true"><div class="d-sword"></div><div class="d-crown"></div></div><span class="acttitle">${e(a.title)}</span><span class="divider">|</span><span class="era">${e(a.era)}</span></div>
+<div class="mini c"><b>主　題</b><span>${e(a.mc)}</span></div>
+<div class="mini p"><b>背　景</b><span>${e(a.mp)}</span></div>
+</div><span class="chevron">⌄</span></summary>
+<div class="detail"><div class="detailgrid">
+<section class="lane c"><h3>主　題</h3><p>${e(a.c)}</p>
+${cis.length?`<div class="ci">${cis.map(x=>`<button data-ci="ci-${c.no}-${x.no}">${e(x.h)}<i>＋</i></button><p id="ci-${c.no}-${x.no}">${e(x.t)}</p>`).join('')}</div>`:''}</section>
+<section class="lane p"><h3>背　景</h3><p>${e(a.p)}</p>${c.concl?`<p style="margin-top:8px;font-weight:600">${e(c.concl)}</p>`:''}</section>
+</div>
+<div class="people"><section><h4>人　物</h4><div class="chips">${(a.ppl||[]).map(x=>`<span class="chip">${e(x)}</span>`).join('')}</div></section>
+<section><h4>舞　台</h4><div class="chips">${(a.stg||[]).map(x=>`<span class="chip">${e(x)}</span>`).join('')}</div></section></div>
+<button class="spH" data-sp="sp-sc${c.no}">関連する名所<i>${spots.length}件</i></button><div class="spB" id="sp-sc${c.no}">${spots.map(s=>`<button data-s="${s.id}">${e(s.n)}</button>`).join('')||'<p class="nt">なし</p>'}</div>
+<div class="spD" id="spd-sc${c.no}"></div>
+${a.stories.length?`<div class="links"><span>物語:</span>${a.stories.map(st=>`<a class="story-link" data-story="${st.h}">${e(st.t)} ${e((stById(st.h)||{}).name||'')}</a>`).join('、')}</div>`:''}
+</div></details></section>`});
+h+=`<p class="footnote">幕の区切りは、大局をつかむための目安です。人物と舞台は、各幕の物語に登場する主なものです。この目録は、史実や言い伝えをもとにした一つの見方であり、定説を示すものではありません。</p></div>`;
+$('#m').innerHTML=h+(any?'':'<p class="nt">該当する背景・物語がありません</p>')}
+// 1つ開けば他は閉じる（kyoto-index-v6 と同じ排他動作）
+document.querySelectorAll('#m .scIdx details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('#m .scIdx details').forEach(o=>{if(o!==d)o.open=false})}));
+// アコーディオン：本文の開閉（1つ開けば他は閉じない。検索時はすべて開く）
+function accToggle(id){const b=document.getElementById('act-'+String(id).replace(/^sc/,'').padStart(2,'0'));if(!b)return;const d=b.querySelector('details');if(d)d.open=!d.open}
+function spDetail(id){const d=document.getElementById('spd-'+id),b=document.getElementById('sp-'+id);if(!d||!b)return;
+if(d.dataset.done){d.classList.toggle('o');return}
+const m=b.id.match(/^sp-(sc|st)(\d+)$/);if(!m)return;
+const ids=m[1]==='sc'?SP.filter(x=>(x.sc||[]).includes('SC'+m[2])).map(x=>x.id):SP.filter(x=>(x.h||[]).includes('H'+m[2])).map(x=>x.id);
+const list=ids.map(spById).filter(Boolean);
+d.innerHTML=`<div class="spN"><button class="on" data-spm="list">一覧</button><button data-spm="detail">詳細</button></div><div data-spmv="list">${list.map(s=>`<button class="sd2" data-s="${s.id}"><h5>${e(s.n)}</h5><p>${e(s.era)}${s.year?' ・ '+e(s.year):''}</p><div class="cn">${s.id} ・ ${e(s.heritage)}${hbBadges(s)}</div></button>`).join('')||'<p class="nt">なし</p>'}</div><div data-spmv="detail" hidden>${list.map(s=>`<button class="sd2" data-s="${s.id}"><h5>${e(s.n)}</h5><p>${e(s.era)}${s.year?' ・ '+e(s.year):''}</p><div class="cn">${s.id} ・ ${e(s.heritage)}${hbBadges(s)}</div><p>${e((s.desc||[]).map(x=>x.t).join(''))}</p></button>`).join('')||'<p class="nt">なし</p>'}</div>`;
+d.dataset.done='1';d.classList.add('o')}
+function openStory(id){const st=stById(id);if(!st)return;const ss=SP.filter(x=>(x.h||[]).includes(id));
+const evs=[...new Set(ss.flatMap(s=>s.k))].map(evById).filter(Boolean).sort((a,b)=>(a.y||0)-(b.y||0));
+const rd=$('#rd');rd.dataset.id='ST'+id;
+rd.innerHTML=`<div class="rb"><button data-x>← 戻る</button><span>物語${st.no}</span></div><article class="ar"><h1>${e(st.name)}</h1><div class="cn">${e(st.sub)}</div><div class="le">${e(st.who)}</div>${paras(st.body)}${st.aha?`<p style="margin-top:1.2em">${e(st.aha)}</p>`:''}<h2>年代順の出来事（${evs.length}）</h2>${evs.map(evCard).join('')}</article>`;
+rd.classList.add('o');rd.scrollTop=0}
+// 幕ラベルのタップ → 幕・物語画面を開いて該当幕の本文を開く
+function openScenario(id){const c=scById(id);if(!c)return;killMini();$('#rd').classList.remove('o');showNavup(false);
+S.v='sc';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='sc'));
+renderSc();
+setTimeout(()=>{const el=document.getElementById('act-'+String(c.no).padStart(2,'0'));if(el){const d=el.querySelector('details');if(d&&!d.open)d.open=true;
+const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'})}},80)}
+// ---- 地図 ----
+let map,mk=[];
+function showMap(){$('#ch').innerHTML='';$('#m').innerHTML='<div id="map"></div>';
+setTimeout(()=>{if(typeof L==='undefined'){$('#m').innerHTML='<p class="nt">'+(S.off?'オフラインのため地図を表示できません。':'地図を読み込めませんでした（通信が必要です）')+'</p>';return}
+if(map){try{map.remove()}catch(x){}map=null;mk=[]}
+const el=document.getElementById('map');if(!el)return;
+// 既に初期化済みなら二重初期化しない（Map container is already initialized の防止）
+if(el._leaflet_id){try{map.invalidateSize()}catch(x){}return}
+map=L.map(el,{zoomControl:true});L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{attribution:'<a href="https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html" target="_blank" rel="noopener">国土地理院</a>',maxZoom:18}).addTo(map);
+mk=SP.filter(s=>s.lat!=null).map(s=>{const c=SCC[(s.sc||[])[0]]||['#7a5810','#fff'];
+const m=L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:1.5,fillColor:c[0],fillOpacity:.95}).addTo(map);
+m.__kstSpotId=s.id;
+// タップ1回=ラベル表示 / ダブルタップ=拡大（Leaflet標準のまま）
+m.bindTooltip(s.n,{direction:'top',offset:[0,-8]});
+return m});
+// 描画後にピンのDOM要素へスポットIDを付与（getElement は描画前は null のため）
+// 長押し(550ms以上)でのみカードを開く。タップ1回=ラベル表示、ダブルタップ=拡大は Leaflet標準のまま。
+const tagPins=()=>mk.forEach(m=>{const pe=m.getElement();if(!pe)return;pe.__kstId=m.__kstSpotId;
+if(pe.__kstHold)return;pe.__kstHold=true;
+let timer=null;
+const start=e=>{if(e.button&&e.button>0)return;clearTimeout(timer);
+timer=setTimeout(()=>{openSpot(m.__kstSpotId)},550)};
+const end=()=>{clearTimeout(timer);timer=null};
+pe.addEventListener('pointerdown',start);
+pe.addEventListener('pointerup',end);
+pe.addEventListener('pointercancel',end);
+pe.addEventListener('pointerleave',end);
+pe.addEventListener('contextmenu',e=>e.preventDefault());
+});
+tagPins();setTimeout(tagPins,400);
+
+if(S.pos){const meIcon=L.divIcon({className:'',html:'<div class="kst-me-ring"></div><div class="kst-me"><svg viewBox="0 0 24 24"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg></div>',iconSize:[26,26],iconAnchor:[13,13]});
+L.marker(S.pos,{icon:meIcon,interactive:false,zIndexOffset:1000}).bindTooltip('現在地').addTo(map);
+L.circle(S.pos,{radius:50,color:'#2b6cb0',weight:1,fillOpacity:.08}).addTo(map);
+map.setView(S.pos,14)}else if(mk.length)map.fitBounds(L.latLngBounds(mk.map(m=>m.getLatLng())).pad(.05))},50)}
+// ---- 読み物（スポット・出来事）----
+let mmap=null;
+function killMini(){if(mmap){try{mmap.remove()}catch(x){}mmap=null}}
+function openSpot(id){const s=spById(id);if(!s)return;killMini();
+const evs=(s.k||[]).map(evById).filter(Boolean).sort((a,b)=>(a.y||0)-(b.y||0));
+const near=SP.filter(x=>x.id!==id&&x.lat!=null).map(x=>({...x,d:dist(s.lat,s.lon,x.lat,x.lon)})).filter(x=>x.d<3000).sort((a,b)=>a.d-b.d).slice(0,6);
+const memo=S.memo[id]||{};
+const memoDate=memo.d||((memo.t||'').match(/^【(\d{4}-\d{2}-\d{2})】/)||[])[1]||todayStr();
+const rd=$('#rd');rd.dataset.id=id;
+rd.innerHTML=`<div class="rb"><button data-x>← 戻る</button><span>${s.id}</span></div>
+<article class="ar"><div class="cn">${s.id} ・ ${e(s.heritage)}</div><h1>${e(s.n)}<button class="bm${S.bm.has(id)?' on':''}" data-bm="${id}" title="ブックマーク">★</button></h1><div class="cn">${e(s.ne)}${hbBadges(s)?' ・ '+hbBadges(s):''}</div>
+<div class="le">${e(s.era)}${s.year?' ・ '+e(s.year):''}</div>
+<div>${(s.sc||[]).map(scLab).join('')}${(s.h||[]).map(h=>{const t=stById(h);return t?`<span class="tg">物語${t.no} ${e(t.name)}</span>`:''}).join('')}</div>
+${(s.desc||[]).length?`<h2>解 説</h2>${s.desc.map(d=>`<p style="font-size:calc(15px*var(--fsz,1))">${hl(e(d.t),id)}</p>`).join('')}`:''}
+${s.worldLink?`<h2>世界史の類似例</h2><p>${e(s.worldLink)}</p>`:''}${s.world?`<h2>同時代の世界</h2><p style="font-size:calc(13.5px*var(--fsz,1))">${e(s.world)}</p>`:''}
+${s.lat!=null?`<h2>位 置</h2><div id="mm" style="height:200px;border:1px solid var(--rl)"></div><button class="go" data-gomap="${id}">地図で開く</button>`:''}
+<h2>関連ウエブページ</h2><p class="lk">${webLinks(s.n, s.lat, s.lon, s.url&&s.url.indexOf('tourism/search.php')<0?s.url:'')}</p>
+<h2>メモ<input type="date" id="md" data-m="${id}" value="${memoDate}" title="日付（訪問日・メモ作成日。選ぶとメモ先頭に【日付】が入ります）"></h2><textarea id="memo" data-m="${id}" rows="4" placeholder="下調べ・WEBリンク・訪問時の感想・写真のリンクなど自由に記入（端末内に自動保存）"></textarea><p class="cn" id="mu">${memo.u?'最終更新：'+new Date(memo.u).toLocaleString():''}</p>
+<h2>年代順の出来事（${evs.length}）</h2>${evs.map(evCard).join('')||'<p class="nt">なし</p>'}
+${near.length?`<h2>近くの名所</h2>${near.map(x=>`<button class="rl2" data-s="${x.id}">${e(x.n)} <span class="cn">・ ${x.d<1000?Math.round(x.d/10)*10+'m':(x.d/1000).toFixed(1)+'km'}</span></button>`).join('')}<button class="go" data-around="${id}">この周辺を一覧で見る</button>`:''}
+</article>`;
+rd.classList.add('o');rd.scrollTop=0;
+{const m=$('#memo');if(m)m.value=(S.memo[id]||{}).t||''}
+if(s.lat!=null&&typeof L==='undefined'&&S.off){const el=$('#mm');if(el)el.innerHTML='<p class="nt" style="padding:12px">オフラインのため地図を表示できません。</p>'}
+if(s.lat!=null&&typeof L!=='undefined')setTimeout(()=>{const el=$('#mm');if(!el)return;
+mmap=L.map(el,{zoomControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false,attributionControl:true});
+L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{attribution:'<a href="https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html" target="_blank" rel="noopener">国土地理院</a>',maxZoom:18}).addTo(mmap);
+L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:(SCC[(s.sc||[])[0]]||['#7a5810'])[0],fillOpacity:.95}).addTo(mmap);
+mmap.setView([s.lat,s.lon],15);setTimeout(()=>mmap&&mmap.invalidateSize(),300)},350)}
+function openEvent(id){const x=evById(id);if(!x)return;killMini();
+const spots=(x.spots||[]).map(spById).filter(Boolean);
+const rd=$('#rd');rd.dataset.id=id;
+rd.innerHTML=`<div class="rb"><button data-x>← 戻る</button><span>K-${id.slice(1)}</span></div>
+<article class="ar"><div class="cn">K-${id.slice(1)} ／ ${e(x.em)} ／ ${(x.th||[])[0]||'—'}</div><h1>${e(x.pl||x.ev)}<button class="bm${S.bm.has(id)?' on':''}" data-bm="${id}" title="ブックマーク">★</button></h1><div class="cn">${e(x.t)}${x.pl&&x.ev?' ・ '+e(x.ev):''}</div>
+<div class="le">${e(x.s)}</div>
+<div>${(x.th||[]).map(t=>`<span class="tg">${e(t)}</span>`).join('')}${x.rel?`<span class="tg">${e(x.rel)}</span>`:''}${x.cf==='要確認'?'<span class="tg wn">要確認</span>':''}</div>
+<div style="margin:8px 0">${(x.sc||[]).map(scLab).join('')}</div>
+${spots.length?`<h2>関連する名所</h2>${spots.map(s=>`<button class="rl2" data-s="${s.id}">${e(s.n)} <span class="cn">・ ${e(s.era)}</span></button>`).join('')}`:''}
+${x.d?`<h2>解 説</h2><p style="font-size:calc(15px*var(--fsz,1))">${hl(e(x.d),id)}</p>`:''}
+${(x.a||[]).length?x.a.map(a=>`<h2>${a[0]==='確度・注意'?'注 釈':e(a[0])}</h2><p style="font-size:calc(14.5px*var(--fsz,1));white-space:pre-line">${hl(e(a[1]),id)}</p>`).join(''):''}
+<h2>関連ウエブページ</h2><p class="lk">${webLinks(x.pl||x.ev, null, null, '')}</p>
+</article>`;
+rd.classList.add('o');rd.scrollTop=0}
+// ---- 目次ボタン（詳細画面・地図で表示。タップでナビへ戻る）----
+const navup=$('#navup');
+function showNavup(on){navup.hidden=!on}
+navup.addEventListener('click',()=>{killMini();$('#rd').classList.remove('o');$('#lk').classList.remove('o');$('#sel').classList.remove('o');showNavup(false);S.v='goju';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='goju'));render();window.scrollTo({top:0})});
+const _openSpot=openSpot,_openEvent=openEvent,_openStory=openStory,_showMap=showMap;
+openSpot=function(id){_openSpot(id);showNavup(true)};
+openEvent=function(id){_openEvent(id);showNavup(true)};
+openStory=function(id){_openStory(id);showNavup(true)};
+showMap=function(){_showMap();showNavup(true)};
+// ---- イベント ----
+function render(){const q=qs();
+if(S.bmv){renderBm();return}
+if(q.length){renderSearchAll(q);return}
+if(S.v==='cat')renderCat();else if(S.v==='goju')renderGoju();else if(S.v==='sc')renderSc();else if(S.v==='map')showMap()}
+// 全文検索（kyoto-library方式）: 名所・事柄の両方を横断検索
+function renderSearchAll(q){const L=SP.filter(hitS),E=EV.filter(hitE);
+$('#ch').innerHTML='';
+let h=`<div class="k0"><b>検索</b><span>名所 ${L.length} ・ 出来事 ${E.length}</span><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div>`;
+if(L.length)h+=`<h2 style="font-size:calc(12px*var(--fsz,1));letter-spacing:var(--ls);color:var(--br);margin:14px 0 4px">名 所</h2>`+L.slice().sort((a,b)=>a.yomi.localeCompare(b.yomi,'ja')).map(spCard).join('');
+if(E.length)h+=`<h2 style="font-size:calc(12px*var(--fsz,1));letter-spacing:var(--ls);color:var(--br);margin:14px 0 4px">事 柄</h2>`+E.map(evCard).join('');
+$('#m').innerHTML=h||'<p class="nt">該当する結果がありません</p>'}
+document.addEventListener('click',ev=>{const c=s=>ev.target.closest(s);
+// 外部リンク（カードの「地図 ↗」など）ではカードを開かない
+if(ev.target.closest('a.maplink'))return;
+if(c('[data-x]')){killMini();$('#rd').classList.remove('o');render();return}
+const to=c('[data-o]');if(to){openEvent(to.dataset.o);return}
+const sp=c('[data-s]');if(sp){openSpot(sp.dataset.s);return}
+const nr=c('[data-near]');if(nr){S.bmv=false;if(S.near){S.near=false;S.pos=null;render();return}nearMe();return}
+const ar=c('[data-around]');if(ar){const x=spById(ar.dataset.around);if(x){S.bmv=false;S.pos=[x.lat,x.lon];S.near=true;S.v='goju';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='goju'));$('#rd').classList.remove('o');render();return}}
+const bm=c('[data-bm]');if(bm){ev.stopPropagation();const id=bm.dataset.bm;if(S.bm.has(id))S.bm.delete(id);else S.bm.add(id);sv('ksb',[...S.bm]);bm.classList.toggle('on',S.bm.has(id));$('#bmv').classList.toggle('on',S.bm.size>0);return}
+const st=c('[data-story]');if(st){openStory(st.dataset.story);return}
+const gm=c('[data-gomap]');if(gm){killMini();$('#rd').classList.remove('o');S.v='map';S.bmv=false;S.q='';$('#q').value='';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='map'));render();
+setTimeout(()=>{const s=spById(gm.dataset.gomap);if(map&&s)map.setView([s.lat,s.lon],16)},400);return}
+const nv=c('[data-v]');if(nv){S.v=nv.dataset.v;S.bmv=false;S.q='';$('#q').value='';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===nv));render();return}
+const ec=c('[data-e]');if(ec){S.bmv=false;S.em=ec.dataset.e;render();return}
+const rc=c('[data-r]');if(rc){S.bmv=false;S.row=S.row===rc.dataset.r?'':rc.dataset.r;render();return}
+const kw=c('.kw');if(kw){look(kw.dataset.w,kw.dataset.ty,'');return}
+const ci=c('[data-ci]');if(ci){const p=document.getElementById(ci.dataset.ci);if(p){p.parentElement.classList.toggle('o');ci.querySelector('i').textContent=p.parentElement.classList.contains('o')?'−':'＋'}return}
+const sph=c('[data-sp]');if(sph){const b=document.getElementById(sph.dataset.sp);if(b)b.classList.toggle('o');return}
+const spm=c('[data-spm]');if(spm){const d=spm.closest('.spD');d.querySelectorAll('[data-spm]').forEach(x=>x.classList.toggle('on',x===spm));d.querySelectorAll('[data-spmv]').forEach(x=>x.hidden=x.dataset.spmv!==spm.dataset.spm);return}
+const scb=c('[data-sc]');if(scb){openScenario(scb.dataset.sc);return}
+if(c('[data-lkx]')){$('#lk').classList.remove('o');return}});
+$('#q').addEventListener('input',x=>{S.q=x.target.value;render()});
+$('#bmv').addEventListener('click',()=>{S.bmv=!S.bmv;S.q='';$('#q').value='';render()});
+function renderBm(){const L=[...S.bm];
+const sp=L.map(spById).filter(Boolean).sort((a,b)=>a.yomi.localeCompare(b.yomi,'ja'));
+const ev=L.map(evById).filter(Boolean);
+$('#ch').innerHTML='';
+let h=`<div class="k0"><b>ブックマーク</b><span>名所 ${sp.length} ・ 事柄 ${ev.length}</span><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div>`;
+if(sp.length)h+=`<h2 style="font-size:calc(12px*var(--fsz,1));letter-spacing:var(--ls);color:var(--br);margin:14px 0 4px">名 所</h2>`+sp.map(spCard).join('');
+if(ev.length)h+=`<h2 style="font-size:calc(12px*var(--fsz,1));letter-spacing:var(--ls);color:var(--br);margin:14px 0 4px">事 柄</h2>`+ev.map(evCard).join('');
+$('#m').innerHTML=h||'<p class="nt">ブックマークがありません。カード右上の ★ をタップして登録してください</p>'}
+$('#memoex').addEventListener('click',()=>exportMemo());
+$('#maplnk').addEventListener('click',()=>{S.bmv=false;S.q='';$('#q').value='';S.v='map';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='map'));render();
+if(!S.pos&&navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{S.pos=[p.coords.latitude,p.coords.longitude];if(S.v==='map'&&window.map){try{map.remove()}catch(x){}map=null;const el=document.getElementById('map');if(el)delete el._leaflet_id;showMap()}},()=>{},{enableHighAccuracy:true,timeout:8000,maximumAge:60000})});
+// ---- 現在地から近い順 / メモ ----
+function nearMe(){if(!navigator.geolocation){alert('位置情報を取得できませんでした（端末の設定で許可が必要です）');return}navigator.geolocation.getCurrentPosition(p=>{S.pos=[p.coords.latitude,p.coords.longitude];S.near=true;S.v='goju';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='goju'));render()},()=>alert('位置情報を取得できませんでした（端末の設定で許可が必要です）'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+function exportMemo(){const a=Object.entries(S.memo).filter(([i,m])=>m.t).map(([i,m])=>{const x=spById(i)||{};return `## ${i} ${x.n||''}\n${m.t}\n`}).join('\n');if(!a){alert('メモがありません');return}if(navigator.share)navigator.share({text:a}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(a).then(()=>toast('コピーしました'));else prompt('',a)}
+document.addEventListener('input',ev=>{const a=ev.target.closest('#memo');if(!a)return;const id=a.dataset.m;const old=S.memo[id]||{};S.memo[id]={t:a.value,u:Date.now(),d:old.d||todayStr()};sv('ksm',S.memo);const mu=$('#mu');if(mu)mu.textContent='最終更新：'+new Date().toLocaleString()});
+document.addEventListener('change',ev=>{const a=ev.target.closest('#md');if(!a)return;const id=a.dataset.m;const old=S.memo[id]||{};let t=old.t||'';const dl=`【${a.value}】`;const m=t.match(/^【\d{4}-\d{2}-\d{2}】\n?/);t=m?dl+'\n'+t.slice(m[0].length):dl+'\n'+t;S.memo[id]={t,u:Date.now(),d:a.value};sv('ksm',S.memo);const ta=document.querySelector('#memo');if(ta)ta.value=t;const mu=$('#mu');if(mu)mu.textContent='最終更新：'+new Date().toLocaleString();toast('日付をメモ先頭に記録しました：'+a.value)});
+// index-v6.html から物語を開くためのブリッジ
+window.openStoryFromIndex=function(h){S.v='sc';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='sc'));renderSc();openStory(h)};
+window.openScenarioFromIndex=function(sc){S.v='sc';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='sc'));renderSc();openScenario(sc)};
+const openByHash=()=>{const m=location.hash.match(/^#story=(H\d+)$/);if(m){openStory(m[1]);return true}const m2=location.hash.match(/^#sc=(SC\d+)$/);if(m2){openScenario(m2[1]);return true}const m3=location.hash.match(/^#spot=(S\d+)$/);if(m3&&spById(m3[1])){openSpot(m3[1]);return true}return false}
+// ?q=キーワード → 検索欄へ自動入力して検索実施
+const qp=new URLSearchParams(location.search).get('q');
+if(qp){S.q=qp;$('#q').value=qp;setTimeout(()=>render(),600)}
+// ?v=goju|cat|sc|map → 表示を直接切り替え（フッターからの直接移動用）
+const vp=new URLSearchParams(location.search).get('v');
+if(vp&&['goju','cat','sc','map'].includes(vp)){S.v=vp;S.bmv=false;S.q='';$('#q').value='';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===vp))}
+// 起動時キャッシュ健全性チェック: 更新中は旧・新のシェルが一時的に共存するのが正常。
+// 「最新のシェルが空」の場合のみ壊れたと判定し、SW再登録→リロードで再構築する。
+(async()=>{try{const ks=await caches.keys();
+const shells=ks.filter(k=>k.startsWith('kst-shell-')).sort();
+const latest=shells[shells.length-1];
+if(latest&&!sessionStorage.getItem('kst-fix')){
+const c=await caches.open(latest);
+if((await c.keys()).length===0){
+sessionStorage.setItem('kst-fix','1');
+const regs=await navigator.serviceWorker.getRegistrations();
+for(const r of regs)await r.unregister();
+location.reload();
+}}}catch(x){}})();
+// SW版本監視: 端末に残った旧SWが最新シェルを持たない場合、一度だけ解除して作り直す
+(async()=>{try{
+if(!navigator.serviceWorker) return;
+const swText=await fetch('/sw.js',{cache:'no-store'}).then(r=>r.text()).catch(()=>null);
+const ver=(swText.match(/VERSION='([^']+)'/)||[])[1];
+if(!ver) return;
+const ks=await caches.keys();
+// 起動時の自動キャッシュ検証:
+//  (a) 現バージョンのシェルが無い、または
+//  (b) キャッシュ内の '/' HTML に埋め込まれた VERSION が最新と違う（= 古い画面が残っている）
+// 場合は起動前にキャッシュをゼロにして再構築する（1時間に1回まで）。
+let stale=false;
+if(!ks.includes('kst-shell-'+ver)){
+stale=true;
+}else{
+const c=await caches.open('kst-shell-'+ver).catch(()=>null);
+const hit=c?await c.match('/',{ignoreSearch:true}).catch(()=>null):null;
+if(hit){
+const html=await hit.text().catch(()=>'');
+const m=html.match(/app-version" content="([^"]+)"/);
+if(m&&m[1]!==ver)stale=true;
+}else{
+stale=true;  // シェル自体が空
+}}
+const reg=await navigator.serviceWorker.getRegistration();
+const controlled=!!(reg&&(reg.active||reg.waiting||reg.installing));
+if(stale&&controlled){
+// ガードは「同じバージョンで連続再発動」のみ防ぐ。新しいバージョンが来たら即修復する。
+// （従来の1時間クールダウンでは、検証中の連続テストで修復が封じられていた）
+const lastVer=localStorage.getItem('kst-swfix-ver')||'';
+const last=Number(localStorage.getItem('kst-swfix')||0);
+if(lastVer!==ver||Date.now()-last>3600000){
+localStorage.setItem('kst-swfix-ver',ver);
+localStorage.setItem('kst-swfix',String(Date.now()));
+for(const k of ks)await caches.delete(k);
+const regs=await navigator.serviceWorker.getRegistrations();
+for(const r of regs)await r.unregister();
+location.reload();
+}}}catch(x){}})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(reg=>{
+// 新しい SW が待機に入ったら、データ更新完了後に自動リロード（旧キャッシュによるフリーズ防止）
+reg.addEventListener('updatefound',()=>{const nw=reg.installing;nw&&nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)location.reload()})});
+let reloading=false;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
+
+
+}).catch(()=>{});
+// 起動時自己修復（毎回検証）: キャッシュが陳腐化・破損・欠落していれば作り直す。
+// 「しばらく使わないと開けない」問題への対策。オンライン時のみ実行し、
+// オフライン時は既存キャッシュをそのまま使う（削除しない）。
+(async()=>{try{
+if(!navigator.onLine||!navigator.serviceWorker)return;
+if(navigator.storage&&navigator.storage.persist)try{navigator.storage.persist()}catch(x){}
+const swText=await fetch('/sw.js',{cache:'no-store'}).then(r=>r.text()).catch(()=>null);
+const ver=(swText.match(/VERSION='([^']+)'/)||[])[1];
+if(!ver)return;
+const ks=await caches.keys();
+let stale=false;
+if(!ks.includes('kst-shell-'+ver))stale=true;
+else{
+const c=await caches.open('kst-shell-'+ver).catch(()=>null);
+const hit=c?await c.match('/',{ignoreSearch:true}).catch(()=>null):null;
+if(hit){
+const html=await hit.text().catch(()=>'');
+const m=html.match(/app-version" content="([^"]+)"/);
+if(m&&m[1]!==ver)stale=true;
+}else stale=true;
+}
+if(!stale)return;
+const lastVer=localStorage.getItem('kst-swfix-ver')||'';
+const last=Number(localStorage.getItem('kst-swfix')||0);
+if(lastVer===ver&&Date.now()-last<3600000)return;
+localStorage.setItem('kst-swfix-ver',ver);
+localStorage.setItem('kst-swfix',String(Date.now()));
+for(const k of ks)await caches.delete(k);
+const regs=await navigator.serviceWorker.getRegistrations();
+for(const r of regs)await r.unregister();
+location.reload();
+}catch(x){}})();
+// ---- 起動 ----
+applyTh();ui();$('#bmv').classList.toggle('on',S.bm.size>0);
+// ---- スナックバー（起動時告知。3秒で自動消滅、タップでも消去）----
+const snack=$('#snack');
+setTimeout(()=>snack.classList.add('o'),600);
+snack.addEventListener('click',()=>snack.classList.remove('o'));
+setTimeout(()=>snack.classList.remove('o'),3600);
+// ---- インフォメーション（史実と伝承。再タップか10秒で消去）----
+const ip=$('#ip');let ipT=null;
+$('#info').addEventListener('click',()=>{const on=ip.classList.toggle('o');clearTimeout(ipT);if(on)ipT=setTimeout(()=>ip.classList.remove('o'),10000)});
+// タイトル「「深相」京都案内」タップでABOUT表示
+const ab=$('#ab');
+$('#aboutlnk').addEventListener('click',()=>{const on=ab.classList.toggle('o');if(on){ip.classList.remove('o');clearTimeout(ipT)}});
+document.addEventListener('click',ev=>{if(ab.classList.contains('o')&&!ev.target.closest('#ab')&&!ev.target.closest('#aboutlnk'))ab.classList.remove('o')});
+// キャッシュクリア（ABOUT内）。起動しない場合の最終手段: 全kstキャッシュ削除+SW解除+リロード
+document.addEventListener('click',async ev=>{
+if(!ev.target.closest('#ccache'))return;
+try{
+const ks=await caches.keys();
+for(const k of ks)await caches.delete(k);
+const regs=await navigator.serviceWorker.getRegistrations();
+for(const r of regs)await r.unregister();
+sessionStorage.removeItem('kst-fix');localStorage.removeItem('kst-swfix');
+sessionStorage.setItem('kst-manual-clear','1');
+location.reload();
+}catch(x){alert('キャッシュの消去に失敗しました: '+x)}
+});
+ip.addEventListener('click',()=>{ip.classList.remove('o');clearTimeout(ipT)});
+(async()=>{const r=await Promise.all([jf('/data/spots.json',12000),jf('/data/events.json',12000),jf('/data/scenarios.json'),jf('/data/stories.json'),jf('/data/conceptItems.json'),jf('/data/intro.json'),jf('/data/layers.json'),jf('/data/aliases.json'),jf('/data/terms.json'),jf('/data/indexData.json')]);
+if(!r[0]||!r[1]){$('#m').innerHTML='<p class="nt">読み込めませんでした。通信を確認して、もう一度お試しください。</p>';return}
+if(!Array.isArray(r[0].items)||!Array.isArray(r[1].items)){$('#m').innerHTML='<p class="nt">データが壊れています。タイトルをタップ → ABOUT →「キャッシュを消去して再読み込み」をお試しください。</p>';return}
+SP=r[0].items;EV=r[1].items;SC=r[2]?r[2].items:[];ST=r[3]?r[3].items:[];CI=r[4]?r[4].items:[];INTRO=r[5]?r[5].items:{};LAY=r[6]?r[6].items:[];AL=r[7]||[];TM=r[8]||{};IDX=r[9]?r[9].items:[];
+// 検索用全文（events.json から生成。search.json は廃止）
+SX={};EV.forEach(x=>{SX[x.id]=[x.d,...(x.a||[]).map(a=>a[1]),x.src||''].join(' ').replace(/\s+/g,' ').trim()});
+render();openByHash()})();
+
+// ---- 文字サイズ（A+ ボタン。標準→大→特大の3段階）----
+const FSZ=[1,1.15,1.3];
+let fszIdx=0;
+try{fszIdx=JSON.parse(localStorage.getItem('ksfz'))||0}catch(x){fszIdx=0}
+function applyFsz(){document.documentElement.style.setProperty('--fsz',FSZ[fszIdx]||1);document.querySelectorAll('.fszbtn').forEach(b=>b.classList.toggle('on',fszIdx>0))}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fsz]');if(!b)return;fszIdx=(fszIdx+1)%FSZ.length;try{localStorage.setItem('ksfz',JSON.stringify(fszIdx))}catch(x){}applyFsz()});
+applyFsz();
+</script></body></html>

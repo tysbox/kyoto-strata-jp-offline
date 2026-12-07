@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/x-icon" href="/icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/icons/apple-touch-icon-120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/icons/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/icons/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<title>「深相」京都案内 — 使い方マニュアル</title>
+<style>
+:root{--bg:#EEEFE6;--pa:#F5F6ED;--pa2:#FAFBF2;--ink:#2B2F36;--mu:#5C6169;--rl:#D2D4C6;--br:#7a5810;--gr:#4b2a6b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101226;--pa:#202446;--pa2:#2B3058;--ink:#E7E5EF;--mu:#B9B8D4;--rl:#343A66;--br:#e0bb68;--gr:#c9aee6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101226;--pa:#202446;--pa2:#2B3058;--ink:#E7E5EF;--mu:#B9B8D4;--rl:#343A66;--br:#e0bb68;--gr:#c9aee6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 "Hiragino Mincho ProN","Yu Mincho",serif;overflow-wrap:anywhere;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:0;background:var(--bg);border-bottom:3px double var(--rl);padding:12px 16px;z-index:5}
+header h1{margin:0;font-size:calc(17px*var(--fsz,1));letter-spacing:.15em}
+header p{margin:2px 0 0;font-size:calc(11px*var(--fsz,1));color:var(--mu)}
+#th{position:absolute;right:12px;top:12px;font-size:calc(11px*var(--fsz,1));border:1px solid var(--rl);border-radius:3px;padding:2px 8px;background:var(--pa);color:var(--mu);cursor:pointer}
+#q{width:100%;margin-top:8px;border:0;border-bottom:1px solid var(--br);background:none;padding:6px 2px;font:inherit;color:inherit;outline:none}
+#toc{max-width:680px;margin:auto;padding:14px 16px}
+#toc a.toc-item{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:4px 0;background:var(--pa);border:1px solid var(--rl);border-radius:6px;color:var(--ink);text-decoration:none;font-size:calc(14px*var(--fsz,1))}
+#toc a.toc-item:active{background:var(--br);color:#fff}
+.toc-ic{flex:0 0 24px;text-align:center}
+.toc-tx{flex:1}
+main{max-width:680px;margin:auto;padding:6px 16px 60px}
+h2{font-size:calc(16px*var(--fsz,1));letter-spacing:.1em;color:var(--br);border-bottom:2px solid var(--br);padding-bottom:6px;margin:34px 0 10px}
+h3{font-size:calc(14px*var(--fsz,1));margin:20px 0 6px}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fsz,1));margin:10px 0}
+th,td{border:1px solid var(--rl);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--pa);font-weight:600}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+code{font:13px ui-monospace,monospace;background:var(--pa2);border:1px solid var(--rl);border-radius:3px;padding:1px 5px}
+pre.code{font:12px ui-monospace,monospace;background:var(--pa2);border:1px solid var(--rl);border-radius:6px;padding:12px;overflow-x:auto;line-height:1.5}
+pre.diagram{font:12px/1.45 ui-monospace,monospace;background:var(--pa2);border:1px solid var(--br);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre}
+figure.shot{margin:14px 0;text-align:left}
+figure.shot img{width:100%;max-width:100%;border:1px solid var(--rl);border-radius:8px;box-shadow:0 2px 8px #0002;display:block}
+figure.shot figcaption{font-size:calc(11px*var(--fsz,1));color:var(--mu);margin-bottom:4px;letter-spacing:.1em}
+mark{background:#ffe9a8;color:inherit;padding:0 2px}
+.hidden{display:none}
+#topbtn{position:fixed;right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));border:1px solid var(--rl);background:var(--pa);color:var(--mu);border-radius:999px;padding:8px 14px;font-size:calc(12px*var(--fsz,1));cursor:pointer;z-index:9}
+nav.fnav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--pa);border-top:1px solid var(--rl);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6;font:15px/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+nav.fnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;font-size:calc(13px*var(--fsz,1));font-weight:600;letter-spacing:.3em;color:var(--mu);text-decoration:none;line-height:1.5}
+nav.fnav a i{font-style:normal;font-size:calc(11px*var(--fsz,1));font-weight:600;letter-spacing:.05em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+nav.fnav a.on{color:var(--br);border-top:3px solid var(--br);margin-top:-1px}
+@media print{#q,#topbtn,#toc{display:none}}
+.fszbtn{flex:0 0 auto;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid var(--rl);border-radius:4px;padding:2px 8px;color:var(--mu);background:var(--pa);line-height:1.4;cursor:pointer}.fszbtn:hover{border-color:var(--gr);color:var(--gr)}.fszbtn.on{background:var(--gr);color:var(--pa);border-color:var(--gr)}.titlerow{display:flex;align-items:flex-start;gap:10px}.titlerow>h1,.titlerow>h1.title{flex:1;min-width:0}</style>
+</head>
+<body>
+<header>
+<button id="th">自動</button>
+<div class="titlerow"><h1>「深相」京都案内 — 使い方マニュアル</h1><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div>
+<p>目次をタップすると該当箇所へ移動します。検索ボックスで語を絞り込めます。</p>
+<input id="q" placeholder="目次を検索（例：メモ、地図、ブックマーク）">
+</header>
+<nav id="toc"><a class="toc-item" href="#h8"><span class="toc-ic">📱</span><span class="toc-tx">1. 画面の全体像</span></a>
+<a class="toc-item" href="#h26"><span class="toc-ic">🔝</span><span class="toc-tx">2. ヘッダーの使い方（画面上部）</span></a>
+<a class="toc-item" href="#h54"><span class="toc-ic">🧭</span><span class="toc-tx">3. フッターナビ（5つのカテゴリー）</span></a>
+<a class="toc-item" href="#h72"><span class="toc-ic">📍</span><span class="toc-tx">4. 名所（索引）ページの使い方</span></a>
+<a class="toc-item" href="#h112"><span class="toc-ic">📄</span><span class="toc-tx">5. 名所の詳細ページ</span></a>
+<a class="toc-item" href="#h128"><span class="toc-ic">📅</span><span class="toc-tx">6. 事柄（年代別）ページの使い方</span></a>
+<a class="toc-item" href="#h146"><span class="toc-ic">📖</span><span class="toc-tx">7. 背景／物語ページ（フロントページ）</span></a>
+<a class="toc-item" href="#h158"><span class="toc-ic">🎨</span><span class="toc-tx">8. 美術／工芸史ページ</span></a>
+<a class="toc-item" href="#h171"><span class="toc-ic">•</span><span class="toc-tx">8-2. 人物／索引ページ</span></a>
+<a class="toc-item" href="#h183"><span class="toc-ic">🗺️</span><span class="toc-tx">9. 地図ページ</span></a>
+<a class="toc-item" href="#h205"><span class="toc-ic">★</span><span class="toc-tx">10. ブックマーク機能</span></a>
+<a class="toc-item" href="#h223"><span class="toc-ic">📡</span><span class="toc-tx">11. 現在地から探す</span></a>
+<a class="toc-item" href="#h232"><span class="toc-ic">📝</span><span class="toc-tx">12. メモ機能</span></a>
+<a class="toc-item" href="#h254"><span class="toc-ic">🔧</span><span class="toc-tx">13. 共通の操作</span></a>
+<a class="toc-item" href="#h271"><span class="toc-ic">⚖️</span><span class="toc-tx">14. 史実と伝承について</span></a>
+<a class="toc-item" href="#h280"><span class="toc-ic">✈️</span><span class="toc-tx">15. オフラインで使う</span></a>
+<a class="toc-item" href="#h305"><span class="toc-ic">🛠️</span><span class="toc-tx">16. トラブルシューティング</span></a></nav>
+<main>
+<p>京都の<b>242名所</b>を、出来事（267件）・6つの幕（シナリオ）・10の物語（ストーリー）・美術／工芸史のページからたどれるオフライン対応アプリ（PWA）です。</p>
+<p>アプリを開くとまず<b>フロントページ</b>（「冠と兜の都」）が表示されます。ここが6幕の目次です。アプリ本体（名所索引・事柄年代別・ブックマーク・地図）と美術／工芸史・人物索引のページは、フッターのナビからいつでも行き来できます。</p>
+<h2 id="h8">1. 画面の全体像</h2>
+<figure class="shot"><figcaption>ヘッダー（画面上部）</figcaption><img src="/img-header.png?v=4" alt="ヘッダー" loading="lazy"></figure>
+<figure class="shot"><figcaption>フッターナビ（画面下部・5つの入口）</figcaption><img src="/img-footer.png?v=4" alt="フッター" loading="lazy"></figure>
+<pre class="code">
+┌─────────────────────────────┐
+│ 自動  「深相」京都案内       │ ← タイトル
+│ 位置情報  ・  手引᛫MEMO     │ ← ヘッダー（上段。᛫は通信状態の点滅ポイント）
+│ ★ 検索ボックス          ℹ  │ ← ヘッダー（検索行）
+│ [現在地から][あ][か][さ]…   │ ← 絞り込みチップ
+│                             │
+│  カードの一覧（メイン）      │
+│                             │
+├─────────────────────────────┤
+│ 名所 事柄 背景 美術 人物    │ ← フッターナビ（5つの入口）
+└─────────────────────────────┘
+</pre>
+<h2 id="h26">2. ヘッダーの使い方（画面上部）</h2>
+<h3 id="h28">2-1. 上段のボタン</h3>
+<table><thead><tr><th>ボタン</th><th>場所</th><th>使い方</th></tr></thead><tbody>
+<tr><td><b>自動／ライト／ダーク</b></td><td>左上</td><td>タップで表示テーマを切り替え（自動→ライト→ダーク→自動）</td></tr>
+<tr><td><b>点滅ポイント（極小の丸）</b></td><td>「手引」の右上</td><td>通信状態の表示。点滅＝オンライン、灰色で停止＝オフライン。ラベルはないため、タップの機能もありません</td></tr>
+<tr><td><b>手引</b></td><td>右上</td><td>タップで<b>このマニュアル</b>を開きます</td></tr>
+<tr><td><b>位置情報</b></td><td>左上（手引と同じ高さ）</td><td>タップで<b>地図ページ</b>を開く（名所242件のピン表示）</td></tr>
+<tr><td><b>MEMO</b></td><td>右上（位置情報と同じ高さ）</td><td>タップで<b>メモを書き出す</b>。全メモをテキスト化して共有（メール・メモアプリ等）またはクリップボードへコピーします。メモが1件もない時は「メモがありません」と表示されます</td></tr>
+</tbody></table>
+<h3 id="h38">2-2. タイトル（中央）</h3>
+<table><thead><tr><th>場所</th><th>使い方</th></tr></thead><tbody>
+<tr><td><b>「深相」京都案内</b>（中央の見出し）</td><td>タップで<b>このアプリについて（ABOUT）</b>を表示します。このアプリの目的や「史実」と「伝承」の扱いについて説明しています。画面のどこかをタップするか、10秒経過で閉じます</td></tr>
+</tbody></table>
+<h3 id="h44">2-3. 検索行のボタン</h3>
+<table><thead><tr><th>ボタン</th><th>場所</th><th>使い方</th></tr></thead><tbody>
+<tr><td><b>★</b></td><td>左端</td><td>タップで<b>ブックマーク一覧</b>を表示。登録がある時は★が黄色に点灯します。もう一度タップすると元の画面に戻ります</td></tr>
+<tr><td><b>検索ボックス</b></td><td>中央</td><td>名所・事柄を横断する全文検索。別称にも対応（例:「祇園社」で「八坂神社」がヒット）。スペース区切りでAND検索</td></tr>
+<tr><td><b>ℹ</b></td><td>右端</td><td>「史実」と「伝承」の区別についての説明を表示。再タップか10秒で消えます</td></tr>
+</tbody></table>
+<h2 id="h54">3. フッターナビ（5つのカテゴリー）</h2>
+<p>画面下部のナビで5つの入口を切り替えます。<b>どの画面からでも、同じ位置のナビから直接移動できます。</b></p>
+<table><thead><tr><th>ナビ（上段／下段）</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>名所／索引</b></td><td>名所242件を五十音で閲覧・検索。メモ・ブックマーク・現在地からの並べ替えができます</td></tr>
+<tr><td><b>事柄／年代別</b></td><td>出来事267件を年代順（先史〜令和）で閲覧・検索</td></tr>
+<tr><td><b>背景／物語</b></td><td>フロントページ（6幕の目次）へ戻る</td></tr>
+<tr><td><b>美術／工芸史</b></td><td>「種子と花実の都 — 京都の美を生んだ六つの素材」ページを開く</td></tr>
+<tr><td><b>人物／索引</b></td><td>「京都を創った人々 — 権威・権力・精神の三十七人」ページを開く（人物37人の目録・ゆかりの名所）</td></tr>
+</tbody></table>
+<p>選択中の入口は<b>金色（上線付き・太字）</b>で表示されます。</p>
+<p><b>手引（マニュアル）</b>は、フッターからは外れ、<b>ヘッダー右上の「手引」ボタン</b>（通信状態の点滅ポイントの隣）から開きます。</p>
+<h2 id="h72">4. 名所（索引）ページの使い方</h2>
+<h3 id="h74">4-1. 一覧の見方</h3>
+<ul>
+<li><b>五十音の行見出し</b>（あ行・か行・さ行…）をタップすると、その行へジャンプします</li>
+<li>検索ボックスに語を入れると、行見出しが外れて該当カードだけがフラットに並びます</li>
+<li>上部のチップ（あ・か・さ…）をタップすると、その行だけに絞り込めます</li>
+</ul>
+<h3 id="h80">4-2. 名所カードの見方</h3>
+<pre class="code">
+┌──────────────────────────────┐
+│ S001 ・ 世界遺産 / 国宝… [WH][NT][CP] ★ │ ← ID・格付け・WH/NT/CP・距離・メモ印・★
+│ 東寺（教王護国寺）            │ ← 名所
+│ 9-10世紀 ・ 796 (823下賜)     │ ← 時代・年号
+│ [第1幕 境界と浄土]            │ ← 所属する幕のラベル
+│                        地図 ↗ │ ← Googleマップ（外部）、右下
+└──────────────────────────────┘
+</pre>
+<p>カードに付く印:</p>
+<ul>
+<li><b>メモ</b> … この名所にメモが書かれている</li>
+<li><b>★（黄色）</b> … ブックマーク登録済み</li>
+<li><b>距離（例: 560m / 1.2km）</b> … 「現在地から」をオンにしている時だけ表示</li>
+<li><b>WH / NT / CP</b> … 格付けのバッジ。<b>WH</b>=世界遺産、<b>NT</b>=国宝、<b>CP</b>=重要文化財（ライトモードは白抜き、ダークモードは反転表示）。凡例は「名所・索引」の最上段（見出しの下）にも表示されます</li>
+</ul>
+<ul>
+<li>カード本体をタップすると詳細ページが開きます（★をタップしても詳細は開きません）</li>
+<li><b>地図 ↗</b> はブラウザで<b>外部のGoogleマップ</b>を開きます（アプリ内の地図ページではありません。位置情報の許可も求めません）</li>
+</ul>
+<h3 id="h97">4-3. カードの右上の★（ブックマーク）</h3>
+<ul>
+<li>タップすると<b>黄色に点灯</b>して登録、もう一度タップで解除されます</li>
+<li>登録したものはヘッダー左端の★から一覧表示できます</li>
+</ul>
+<h3 id="h103">4-4. 「現在地から」ボタン</h3>
+<ul>
+<li>チップ行の左端にある「現在地から」をタップすると、位置情報の許可を求め、<b>現在地に近い順</b>に242件を並べ替えます</li>
+<li>各カードに距離が表示されます（例: 560m、1.2km）</li>
+<li>もう一度タップすると五十音順に戻ります</li>
+<li>位置情報が取得できない時は「端末の設定で許可が必要です」と表示されます</li>
+</ul>
+<h2 id="h112">5. 名所の詳細ページ</h2>
+<p>カードをタップすると開きます。上から順に:</p>
+<ol>
+<li><b>タイトルと★</b> — 名所名の右横に★。ここからブックマーク登録・解除ができます</li>
+<li><b>解説</b> — 統合改訂解説文</li>
+<li><b>世界史の類似例</b> — 同時代の世界史との接点</li>
+<li><b>同時代の世界</b> — 海外史実や建築</li>
+<li><b>位置</b> — 個別の小地図。「地図で開く」で地図ページへ</li>
+<li><b>関連ウエブページ</b> — 公式（個別公式サイトがある場合のみ）／Wikipedia／国指定文化財等DB／文化遺産オンライン／CiNii／地図</li>
+<li><b>メモ</b> — 自由記入のメモ欄＋日付ピッカー（詳細は「12. メモ機能」）</li>
+<li><b>年代順の出来事</b> — この名所に紐づく出来事のカード（タップで出来事の詳細へ）</li>
+<li><b>近くの名所</b> — 3km以内の名所（距離順）。「<b>この周辺を一覧で見る</b>」をタップすると、その名所を基点にした距離順の一覧が開きます</li>
+</ol>
+<h2 id="h128">6. 事柄（年代別）ページの使い方</h2>
+<ul>
+<li>出来事を年代順に一覧表示。上部のボタンで時代（先史〜古墳、平安、江戸…）を絞り込み</li>
+<li>出来事カードには K番号・時代・テーマ・関連する名所・シナリオのラベルを表示</li>
+<li>カード右上の★でブックマーク登録ができます</li>
+<li>「要確認」マークが付いた出来事は、伝承に基づく内容を含みます</li>
+<li>カードをタップすると出来事の詳細ページへ</li>
+</ul>
+<h3 id="h136">出来事の詳細ページ</h3>
+<ol>
+<li><b>解説</b> — 出来事の本文</li>
+<li><b>カテゴリ別解説</b> — 京都の社会・都市／宗教・思想／政治・権力・戦争／芸道・文学・風俗／同時代の世界／創建・後世の役割（該当する項目のみ表示）</li>
+<li><b>注釈</b> — 読解上の注意点</li>
+<li><b>関連ウエブページ</b> — Wikipedia／国指定文化財等DB／文化遺産オンライン／CiNii／地図</li>
+<li><b>関連する名所</b> — 紐づく名所へのリンク</li>
+</ol>
+<h2 id="h146">7. 背景／物語ページ（フロントページ）</h2>
+<ul>
+<li>タイトル「冠と兜の都 — 権威と権力が織りなした京都」と導入文</li>
+<li><b>6つの幕の目次</b>: 各幕は縦書きの色帯（「第一幕」〜「第六幕」）＋カード</li>
+<li>カードをタップすると詳細が展開:</li>
+</ul>
+<p>  - <b>主題・背景</b>の本文</p>
+<p>  - <b>人物</b>・<b>舞台</b>のチップ — タップすると名所索引へ移動し、その人物・場所で検索が自動で実行されます</p>
+<p>  - 最下段のリンク: 「第N幕　タイトル」（→アプリの該当幕へ）、「第N話」（→物語の詳細へ）</p>
+<ul>
+<li>アプリ本体のナビ「背景／物語」からも同じ目次を開けます</li>
+</ul>
+<h2 id="h158">8. 美術／工芸史ページ</h2>
+<p>フッターナビの「美術／工芸史」から開きます。</p>
+<ul>
+<li><b>種子と花実の都</b> — 京都の美術と工芸を「外から来た種」「京都で育った花実」の6素材（木・紙・糸・金・茶・土）から読み解くページ</li>
+<li><b>目録のアコーディオン</b>: 項目（木・紙・糸・金・茶・土）をタップすると本文が展開します（1つ開くと他は閉じます）</li>
+<li><b>本文中の語をなぞって選択</b>すると「調べる：『語』」ボタンが現れ、タップすると Google／Wikipedia／CiNii／国指定文化財等DB／地図 のリンク集が開きます（他のページと同じ操作です）</li>
+<li><b>「京都で鑑賞・参観できる実例」のリンク</b>:</li>
+</ul>
+<p>  - 名所242件に該当する施設（東寺・三十三間堂・平等院・神護寺・西本願寺・西陣・祇園祭・蚕の社・金閣寺・待庵・河井寛次郎記念館・清水焼 の12件）は、<b>アプリ内の該当名所カード</b>へリンクします。タップすると名所の詳細ページが開きます</p>
+<p>  - 名所データにない施設（京都国立博物館・京都伝統産業ミュージアム・京扇堂・並河靖之七宝記念館・茶道資料館・樂美術館・京都陶磁器会館 など）は、公式WEBサイトへリンクします</p>
+<h2 id="h171">8-2. 人物／索引ページ</h2>
+<p>フッターナビの「人物／索引」から開きます。</p>
+<ul>
+<li><b>「京都を創った人々 — 権威・権力・精神の三十七人」</b>: 京都の歴史を動かした37人（天皇・武将・高僧・茶人・絵師など）の目録</li>
+<li><b>4つの色分け</b>: 権威（冠）・権力（兜）・精神・信仰／芸術・文化 のラベルで人物を分類。幕（第一〜第六幕）ごとに縦帯で区切ります</li>
+<li><b>絞り込み</b>: 上部のボタンで「権威／権力／精神・信仰／芸術・文化」と「第一〜第六幕」で絞り込めます</li>
+<li><b>カードをタップ</b>すると詳細が開きます: 出自・主な功績・京都への意義・同時代の世界・遺したもの・ゆかりの人物</li>
+<li><b>ゆかりの名所</b>: その人物ゆかりの名所一覧。タップすると<b>アプリ内の名所詳細ページ</b>へ移動します</li>
+<li><b>外部リンク</b>: Wikipedia／コトバンク／Google検索</li>
+<li><b>📥 マスターExcel書き出し</b>: ページ末のボタンで人物データ（37件）を .xlsx で書き出せます</li>
+</ul>
+<h2 id="h183">9. 地図ページ</h2>
+<ul>
+<li>開き方: <b>ヘッダー左上の「位置情報」</b>をタップ</li>
+<li>名所242件を色分けピンで表示（ピンの色は所属する幕）</li>
+<li>地図タイルは国土地理院の地理院タイルを使用。<b>タイルの画像は通信が必要です</b></li>
+</ul>
+<h3 id="h189">9-1. ピンの操作</h3>
+<table><thead><tr><th>操作</th><th>動作</th></tr></thead><tbody>
+<tr><td><b>タップ（1回）</b></td><td>ピンの上に<b>名所名</b>のラベルが表示されます</td></tr>
+<tr><td><b>ダブルタップ</b></td><td>地図が<b>拡大</b>します</td></tr>
+<tr><td><b>長押し（約0.5秒）</b></td><td>その名所の<b>解説カード</b>が開きます</td></tr>
+</tbody></table>
+<h3 id="h197">9-2. 解説カードとの行き来</h3>
+<ul>
+<li>地図のピンを長押しすると、名所の解説カード（解説文・世界史の類似例・同時代の世界・位置図など）が開きます</li>
+<li>解説カード内の「<b>地図で開く</b>」をタップすると、地図に戻り、その名所のピンが画面中央に表示されます</li>
+<li>地図画面では画面下部の「<b>目次 ▲</b>」をタップすると、名所・索引の一覧へ戻れます</li>
+</ul>
+<h2 id="h205">10. ブックマーク機能</h2>
+<h3 id="h207">登録する</h3>
+<ul>
+<li><b>名所カード</b>（索引一覧）の右上の★</li>
+<li><b>事柄カード</b>（年代別一覧）の右上の★</li>
+<li><b>名所・事柄の詳細ページ</b>のタイトル右横の★</li>
+</ul>
+<p>いずれもタップで黄色に点灯して登録、もう一度タップで解除されます。登録は端末内（localStorage）に保存されるので、オフラインでも保持されます。</p>
+<h3 id="h214">一覧を見る</h3>
+<ul>
+<li>ヘッダー検索ボックスの<b>左端の★</b>をタップすると「ブックマーク」画面が開きます</li>
+<li><b>名所</b>（五十音順）と<b>事柄</b>（年代順）に分けて表示されます</li>
+<li>カードをタップすると、その名所・事柄の詳細ページへリンクします</li>
+<li>登録がある時はヘッダーの★が黄色に点灯します</li>
+<li>ナビのボタン・検索・「現在地から」などを操作すると、元の画面に戻ります</li>
+</ul>
+<h2 id="h223">11. 現在地から探す</h2>
+<ul>
+<li>名所索引ページのチップ行左端「<b>現在地から</b>」をタップ → 位置情報の許可 → 近い順に並べ替え</li>
+<li>各カードに距離が表示されます</li>
+<li>名所詳細ページの「近くの名所」にある「<b>この周辺を一覧で見る</b>」をタップすると、その名所を基点にした距離順の一覧が開きます（旅行前に宿の周辺を調べる時などに便利です）</li>
+<li>GPSは端末内で動作するため、オフラインでも距離の計算はできます（地図タイルの表示には通信が必要です）</li>
+</ul>
+<h2 id="h232">12. メモ機能</h2>
+<h3 id="h234">メモを書く</h3>
+<ol>
+<li>名所の詳細ページを開く</li>
+<li>「<b>メモ</b>」欄に自由に書き込みます（下調べ・WEBリンク・訪問時の感想・撮影した写真のリンクなど）</li>
+<li>入力するたびに<b>自動保存</b>されます（保存ボタンは不要）</li>
+</ol>
+<h3 id="h239">日付を付ける</h3>
+<ul>
+<li>メモ見出しの横にある<b>日付ピッカー</b>（デフォルトは今日）で日付を選ぶと、メモ本文の<b>先頭に <code>【2026-11-03】</code> が自動で入ります</b></li>
+<li>訪問日とメモ作成日が違う時は、訪問日に変更してから使えます</li>
+<li>日付行は、後で日付を変更すると自動で置き換わります</li>
+</ul>
+<h3 id="h244">メモの確認</h3>
+<ul>
+<li>名所カードに「<b>メモ</b>」の印が付きます</li>
+<li>ブックマーク一覧からも、メモのある名所は印付きで表示されます</li>
+</ul>
+<h3 id="h248">メモを書き出す</h3>
+<ul>
+<li>ヘッダー右上の「<b>MEMO</b>」をタップすると、全メモを <code>## S001 東寺（教王護国寺）\n【日付】\n本文</code> の形式でまとめます</li>
+<li>共有（メール・メモアプリ等）またはクリップボードへコピーできます</li>
+</ul>
+<h2 id="h254">13. 共通の操作</h2>
+<h3 id="h256">用語のハイライト（グロッサリー）</h3>
+<ul>
+<li>解説文中の下線付き用語（点線の下線）をタップすると、「調べる」パネルが開き、Wikipediaの概要を表示します</li>
+</ul>
+<h3 id="h259">選択語の検索</h3>
+<ul>
+<li>詳細ページ内の文章をなぞって選択すると「調べる：〇〇」ボタンが現れます</li>
+<li>タップすると Google／CiNii／地図などの外部リンク集を表示します（2〜30字の範囲で選択）</li>
+</ul>
+<h3 id="h259b">外部リンク（地図 ↗ など）</h3>
+<ul>
+<li>名所カード右下の<b>「地図 ↗」</b>、詳細ページの「関連ウエブページ」の各リンクは、タップでブラウザが開きます（カード本体は開きません）</li>
+</ul>
+<h3 id="h263">目次ボタン</h3>
+<ul>
+<li>詳細ページや地図を開いているとき、画面下部の「目次 ▲」でナビに戻ります</li>
+</ul>
+<h3 id="h266">スナックバー</h3>
+<ul>
+<li>起動時に「※本アプリは、史実と伝承を区別して記載しています」を3秒間表示します（タップでも消去）</li>
+</ul>
+<h2 id="h271">14. 史実と伝承について</h2>
+<p>本アプリでは情報元を2つに区別しています。</p>
+<ol>
+<li><b>史実（文献・公式記録）</b> — 事実として認定されている出来事。断定的な表現で記載</li>
+<li><b>伝承（歴史を彩る逸話）</b> — 確実な証拠はないものの、語り継がれてきた物語。イベントには「要確認」マークを、本文では「〜とされている」等の表現を使用</li>
+</ol>
+<h2 id="h280">15. オフラインで使う</h2>
+<table><thead><tr><th>機能</th><th>オフラインで使えるか</th></tr></thead><tbody>
+<tr><td>名所・事柄の一覧と検索</td><td>○ 使える</td></tr>
+<tr><td>名所・事柄の詳細（解説）を読む</td><td>○ 使える</td></tr>
+<tr><td>メモの読み書き</td><td>○ 使える</td></tr>
+<tr><td>ブックマークの登録・一覧</td><td>○ 使える</td></tr>
+<tr><td>現在地から探す（距離の計算）</td><td>○ 使える</td></tr>
+<tr><td>メモの書き出し（MEMO）</td><td>○ 使える</td></tr>
+<tr><td>地図ページのピン表示</td><td>○ 使える</td></tr>
+<tr><td>地図タイルの画像</td><td>× 通信が必要</td></tr>
+<tr><td>調べる（Wikipedia等の外部リンク）</td><td>× 通信が必要</td></tr>
+</tbody></table>
+<ul>
+<li>初回アクセス時にアプリの骨組みとデータを端末に保存します</li>
+<li>2回目以降はオフラインでも閲覧可能です</li>
+<li>データは「端末内の保存分をすぐ返し、裏で最新に更新」する方式です</li>
+<li>アプリが更新された場合は、次回起動時に新しい版へ入れ替わります</li>
+</ul>
+<h3 id="h299">ホーム画面への追加</h3>
+<ul>
+<li><b>iOS（Safari）</b>: 共有ボタン →「ホーム画面に追加」</li>
+<li><b>Android（Chrome）</b>: メニュー →「ホーム画面に追加」または「アプリをインストール」</li>
+</ul>
+<h2 id="h305">16. トラブルシューティング</h2>
+<table><thead><tr><th>症状</th><th>対処</th></tr></thead><tbody>
+<tr><td>「読み込めませんでした」と表示される</td><td>通信を確認して再読み込み。オフラインの場合は一度オンラインで開いて保存してください</td></tr>
+<tr><td>地図が表示されない／タイルが読み込めない</td><td>地図タイルは通信が必要です。オンラインでご利用ください</td></tr>
+<tr><td>「現在地から」で何も起きない</td><td>端末の設定で位置情報の利用を許可してください</td></tr>
+<tr><td>表示が古い</td><td>ページを再読み込みすると、裏で最新データに更新されます</td></tr>
+<tr><td>Wikipediaが開かない</td><td>オフライン時は「調べる」機能は利用できません</td></tr>
+<tr><td>メモやブックマークが消えた</td><td>ブラウザのサイトデータを消去すると端末内の保存分も消えます。こまめに「MEMO」で書き出してください</td></tr>
+</tbody></table>
+</main>
+<button id="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'});window.history.replaceState(null,'','manual')">▲ 目次へ</button>
+<nav class="fnav"><a href="/index.html?v=goju">名所<i>索引</i></a><a href="/index.html?v=cat">事柄<i>年代別</i></a><a href="/index-v6.html">背景<i>物語</i></a><a href="/art.html">美術<i>工芸史</i></a><a href="/figures.html">人物<i>索引</i></a></nav>
+<script>
+// テーマ連動（他ページと同じ kst キー: auto/light/dark）
+(function(){
+ const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(x){return d}};
+ let th=ls('kst','auto');
+ const btn=document.getElementById('th');
+ const apply=()=>{if(th==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=th;btn.textContent=th==='auto'?'自動':th==='light'?'ライト':'ダーク'};
+ btn.addEventListener('click',()=>{th=th==='auto'?'light':th==='light'?'dark':'auto';try{localStorage.setItem('kst',JSON.stringify(th))}catch(x){}apply()});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
+ addEventListener('storage',e=>{if(e.key==='kst'){th=ls('kst','auto');apply()}});
+ apply();
+})();
+// 目次検索
+const q=document.getElementById('q'),items=[...document.querySelectorAll('.toc-item')];
+q.addEventListener('input',()=>{
+ const w=q.value.trim().toLowerCase();
+ items.forEach(a=>{a.classList.toggle('hidden',w&&!a.textContent.toLowerCase().includes(w))});
+});
+// 本文検索ハイライト（簡易: 見出しのみ）
+// セクション内検索はブラウザのページ内検索（Cmd+F）を案内
+
+// ---- 文字サイズ（A+ ボタン。標準→大→特大の3段階）----
+const FSZ=[1,1.15,1.3];
+let fszIdx=0;
+try{fszIdx=JSON.parse(localStorage.getItem('ksfz'))||0}catch(x){fszIdx=0}
+function applyFsz(){document.documentElement.style.setProperty('--fsz',FSZ[fszIdx]||1);document.querySelectorAll('.fszbtn').forEach(b=>b.classList.toggle('on',fszIdx>0))}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fsz]');if(!b)return;fszIdx=(fszIdx+1)%FSZ.length;try{localStorage.setItem('ksfz',JSON.stringify(fszIdx))}catch(x){}applyFsz()});
+applyFsz();
+</script>
+</body>
+</html>

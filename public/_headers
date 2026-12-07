@@ -1,0 +1,12 @@
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/app.html
+  Cache-Control: no-cache
+/index-v6.html
+  Cache-Control: no-cache
+/v6-bridge2.js
+  Cache-Control: no-cache
+/art.html
+  Cache-Control: no-cache

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEEFE6" id="tc">
+<link rel="icon" type="image/x-icon" href="/icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/icons/apple-touch-icon-120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/icons/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/icons/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<title>京都を創った人々 — 権威・権力・精神の三十七人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+--bg:#EEEFE6;--surface:#F5F6ED;--surface2:#FAFBF2;--ink:#2B2F36;--muted:#5C6169;--line:#D2D4C6;--br:#7a5810;
+--crown:#c9971f;--crownbg:#f7f0dc;--crowntx:#8a6208;
+--sword:#b5495b;--swordbg:#f7e9eb;--swordtx:#9c3d4e;
+--spirit:#5f7f3a;--spiritbg:#edf1e1;--spirittx:#4d6a2e;
+--art:#7b5ea7;--artbg:#eeebf4;--arttx:#5e4387;
+--k1:#8b5e3c;--k2:#4a7c8c;--k3:#7b5ea7;--k4:#c9971f;--k5:#5a7d3a;--k6:#b5543c;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#101226;--surface:#202446;--surface2:#2B3058;--ink:#E7E5EF;--muted:#B9B8D4;--line:#343A66;--br:#E0BB68;
+--crown:#d9b04a;--crownbg:#2b271c;--crowntx:#e8ca7d;
+--sword:#d97f8d;--swordbg:#2e2226;--swordtx:#e3a3ae;
+--spirit:#9dbb6a;--spiritbg:#262b1c;--spirittx:#b8d18a;
+--art:#a48cc9;--artbg:#252136;--arttx:#c2aee0;
+--k1:#b98a63;--k2:#6fa3b3;--k3:#a48cc9;--k4:#d9b04a;--k5:#8aa864;--k6:#d97a5f;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+--bg:#101226;--surface:#202446;--surface2:#2B3058;--ink:#E7E5EF;--muted:#B9B8D4;--line:#343A66;--br:#E0BB68;
+--crown:#d9b04a;--crownbg:#2b271c;--crowntx:#e8ca7d;
+--sword:#d97f8d;--swordbg:#2e2226;--swordtx:#e3a3ae;
+--spirit:#9dbb6a;--spiritbg:#262b1c;--spirittx:#b8d18a;
+--art:#a48cc9;--artbg:#252136;--arttx:#c2aee0;
+--k1:#b98a63;--k2:#6fa3b3;--k3:#a48cc9;--k4:#d9b04a;--k5:#8aa864;--k6:#d97a5f;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--fsz,1))/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:680px;margin:auto;padding:14px 13px calc(30px + env(safe-area-inset-bottom))}
+.page{scroll-snap-align:start}
+.p1{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:18px 6px}
+.kicker{font:700 11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.2em;color:var(--muted);margin:0 0 10px}
+h1.title{font:700 clamp(27px,7.8vw,39px)/1.28 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.04em;margin:0 0 14px}
+.title .tc{border-bottom:4px solid var(--crown);padding-bottom:1px}
+.title .ts{border-bottom:4px solid var(--sword);padding-bottom:1px}
+.title .tp{border-bottom:4px solid var(--spirit);padding-bottom:1px}
+.title .ta{border-bottom:4px solid var(--art);padding-bottom:1px}
+.subtitle{font:600 clamp(14px,3.8vw,16.5px)/1.5 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.04em;color:var(--muted);margin:-4px 0 16px}
+.legend{font:600 11.5px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.pre p{font-size:calc(15px*var(--fsz,1));line-height:1.95;margin:0 0 .8em;color:var(--ink)}
+.next{font:500 12px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--muted);margin:14px 0 0;text-align:right}
+
+.p2{padding-top:14px;min-height:100vh;min-height:100svh}
+.p2head{font:13px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px}
+.p2head b{font-size:calc(13px*var(--fsz,1));font-weight:700;letter-spacing:.08em;color:var(--ink)}
+.p2head span{font-size:calc(10.5px*var(--fsz,1));color:var(--muted)}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.fbtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:calc(11px*var(--fsz,1));font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.fbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fsep{width:100%;height:0;margin:0}
+
+.act{position:relative;padding-left:34px;margin:0 0 9px}
+.act.hidden{display:none}
+.vertical-act{position:absolute;left:0;top:0;bottom:0;width:31px;background:var(--band);border-radius:8px 0 0 8px;display:flex;align-items:flex-start;justify-content:center;padding:10px 0}
+.vertical-act span{writing-mode:vertical-rl;text-orientation:upright;font:700 12px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:#fff;letter-spacing:.12em;white-space:nowrap}
+.k1{--band:var(--k1)}.k2{--band:var(--k2)}.k3{--band:var(--k3)}.k4{--band:var(--k4)}.k5{--band:var(--k5)}.k6{--band:var(--k6)}
+
+details{border:1px solid var(--line);border-radius:0 8px 8px 0;background:var(--surface);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:10px 10px 10px 12px;display:flex;align-items:flex-start;gap:8px}
+summary::-webkit-details-marker{display:none}
+.summary-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+
+.row-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:3px;margin-bottom:1px}
+.role-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.role-dot.crown{background:var(--crown);box-shadow:0 0 0 3px var(--crownbg)}
+.role-dot.sword{background:var(--sword);box-shadow:0 0 0 3px var(--swordbg)}
+.role-dot.spirit{background:var(--spirit);box-shadow:0 0 0 3px var(--spiritbg)}
+.role-dot.art{background:var(--art);box-shadow:0 0 0 3px var(--artbg)}
+.acttitle{font:700 16px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--ink)}
+.enname{font:11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--muted)}
+.era{font:600 11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--muted);white-space:nowrap}
+.divider{color:var(--line);font-size:calc(11px*var(--fsz,1))}
+.lead{font:12px/1.5 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--muted);margin:0 0 2px}
+
+.mini{font:11.5px/1.45 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;padding:4px 8px;border-radius:5px;display:flex;align-items:flex-start;gap:6px}
+.mini.cr{background:var(--crownbg)}.mini.sw{background:var(--swordbg)}.mini.sp{background:var(--spiritbg)}.mini.ar{background:var(--artbg)}.mini.ky{background:var(--surface2);border:1px solid var(--line)}
+.mini b{flex:0 0 42px;font-size:calc(10px*var(--fsz,1));font-weight:700;margin-top:1px}
+.mini.cr b{color:var(--crowntx)}.mini.sw b{color:var(--swordtx)}.mini.sp b{color:var(--spirittx)}.mini.ar b{color:var(--arttx)}.mini.ky b{color:var(--muted)}
+.mini span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.chevron{color:var(--muted);font-size:calc(18px*var(--fsz,1));transition:transform .15s;margin-top:2px;flex-shrink:0}
+details[open] .chevron{transform:rotate(180deg)}
+
+.detail{border-top:1px solid var(--line);padding:14px}
+.detail .intro{font-size:calc(13.5px*var(--fsz,1));line-height:1.75;margin:0 0 12px;color:var(--ink)}
+.detailgrid{display:grid;gap:12px}
+.lane{border-radius:6px;padding:12px}
+.lane.cr{background:var(--crownbg)}.lane.sw{background:var(--swordbg)}.lane.sp{background:var(--spiritbg)}.lane.ar{background:var(--artbg)}.lane.ky{background:var(--surface2);border:1px solid var(--line)}
+.lane h3{font:700 11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.06em;margin:0 0 6px}
+.lane.cr h3{color:var(--crowntx)}.lane.sw h3{color:var(--swordtx)}.lane.sp h3{color:var(--spirittx)}.lane.ar h3{color:var(--arttx)}.lane.ky h3{color:var(--ink)}
+.lane p{font-size:calc(13.5px*var(--fsz,1));line-height:1.75;margin:0}
+
+.diff{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;font-size:calc(13px*var(--fsz,1));line-height:1.7}
+.diff h3{font:700 11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.06em;margin:0 0 4px;color:var(--muted)}
+.diff p{margin:0}
+
+.closing{margin-top:14px;padding:11px 12px;border-left:3px solid var(--br);background:var(--surface2);font-size:calc(13.5px*var(--fsz,1));line-height:1.75}
+.closing strong{font:700 11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.06em;display:block;margin-bottom:2px;color:var(--br)}
+
+.people{font:calc(15px*var(--fsz,1))/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;margin-top:14px}
+.people h4{font-size:calc(10.5px*var(--fsz,1));font-weight:700;letter-spacing:.06em;color:var(--muted);margin:0 0 7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 11.5px/1.35 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:4px 9px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.chip.link:hover{border-color:var(--br);color:var(--br)}
+
+.visits{margin-top:14px}
+.visits h3{font:700 11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.06em;margin:0 0 8px;color:var(--ink)}
+.visit{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.visit:first-of-type{border-top:0}
+.visit a{font:700 13.5px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--spirittx);text-decoration:underline;text-underline-offset:2px}
+.visit span{font:10.5px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--muted)}
+
+.extlinks{display:flex;flex-wrap:wrap;gap:12px;border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font:600 11.5px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.extlinks a{color:var(--br);text-decoration:none;border-bottom:1px solid var(--line)}
+
+.final-note{font:10.5px/1.65 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:var(--muted);margin:14px 2px 0}
+.export-wrap{margin:16px 2px 0;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:flex-end}
+.export-btn{font:600 11px/1.4 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:6px 12px;cursor:pointer}
+.export-btn:hover{border-color:var(--br);color:var(--br)}
+
+@media(min-width:600px){
+  main{padding:30px 22px 50px}
+  .detailgrid{grid-template-columns:1fr 1fr}
+  .mini{font-size:calc(12px*var(--fsz,1));padding:5px 12px}
+}
+@media(max-width:400px){
+  main{padding:10px 8px 24px}
+  .pre p{font-size:calc(14.5px*var(--fsz,1));line-height:1.9}
+  .act{padding-left:28px}
+  .vertical-act{width:25px}
+  .vertical-act span{font-size:calc(11px*var(--fsz,1))}
+  .acttitle{font-size:calc(14.5px*var(--fsz,1))}
+  .era{font-size:calc(10px*var(--fsz,1))}
+  .lead{font-size:calc(11.5px*var(--fsz,1))}
+  .mini{font-size:calc(11px*var(--fsz,1));gap:4px}
+  .mini b{font-size:calc(9.5px*var(--fsz,1));flex:0 0 38px}
+  .lane p,.diff{font-size:calc(12.5px*var(--fsz,1))}
+}
+.fszbtn{flex:0 0 auto;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid var(--rl);border-radius:4px;padding:2px 8px;color:var(--mu);background:var(--pa);line-height:1.4;cursor:pointer}.fszbtn:hover{border-color:var(--gr);color:var(--gr)}.fszbtn.on{background:var(--gr);color:var(--pa);border-color:var(--gr)}.titlerow{display:flex;align-items:flex-start;gap:10px}.titlerow>h1,.titlerow>h1.title{flex:1;min-width:0}</style>
+</head>
+<body>
+<main>
+<section class="page p1">
+ <p class="kicker">京都歴史人物録</p>
+ <div class="titlerow"><h1 class="title"><span class="tc">権威</span>・<span class="ts">権力</span>・<span class="tp">精神</span>・<span class="ta">美</span>の体現者たち</h1><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div>
+ <p class="subtitle">千二百年の京都を織りなした三十七の生涯</p>
+ <div class="legend">
+  <span><i class="dot" style="background:var(--crown)"></i>権威（冠）：天皇・朝廷・公家</span>
+  <span><i class="dot" style="background:var(--sword)"></i>権力（兜）：武士・将軍・天下人</span>
+  <span><i class="dot" style="background:var(--spirit)"></i>精神・信仰：高僧・開祖</span>
+  <span><i class="dot" style="background:var(--art)"></i>芸術・文化：茶人・絵師・職人</span>
+ </div>
+ <div class="pre">
+  <p>京都の千二百年は、地形や建物だけで形づくられたわけではありません。そこには生きた人々の野心、祈り、そして美への執念が刻まれています。</p>
+  <p>武力を持たない<strong>「権威（冠）」</strong>を守った天皇や公家、軍事力で時代を動かした<strong>「権力（兜）」</strong>の武士たち、そして戦乱と緊張のなかで<strong>「精神と美」</strong>を磨き上げた僧侶・茶人・職人たち。</p>
+  <p>それぞれの因縁と功績をたどりながら、彼らが実際に生きた京都の名所へと足を踏み入れてみましょう。</p>
+ </div>
+ <p class="next">三十七人の足跡をたどる ↓</p>
+</section>
+
+<section class="page p2">
+ <div class="p2head"><b>人物目録</b><span>項目を押して詳細とゆかりの名所を開く</span></div>
+ <div class="filters" id="filters">
+  <button class="fbtn on" data-role="all">すべて (37)</button>
+  <button class="fbtn" data-role="crown"><i class="dot" style="background:var(--crown)"></i>権威</button>
+  <button class="fbtn" data-role="sword"><i class="dot" style="background:var(--sword)"></i>権力</button>
+  <button class="fbtn" data-role="spirit"><i class="dot" style="background:var(--spirit)"></i>精神・信仰</button>
+  <button class="fbtn" data-role="art"><i class="dot" style="background:var(--art)"></i>芸術・文化</button>
+  <div class="fsep"></div>
+  <button class="fbtn on" data-act="all">全時代</button>
+  <button class="fbtn" data-act="1">第一幕</button>
+  <button class="fbtn" data-act="2">第二幕</button>
+  <button class="fbtn" data-act="3">第三幕</button>
+  <button class="fbtn" data-act="4">第四幕</button>
+  <button class="fbtn" data-act="5">第五幕</button>
+  <button class="fbtn" data-act="6">第六幕</button>
+ </div>
+ <div id="list"></div>
+ <p class="final-note">生没年や事績は史料・研究上の見解に基づきつつ、伝承に関わる項目を含んでいます。各カードの外部リンクからWikipedia・コトバンク・Google検索へ移動できます。使い方ガイドは<a href="./manual.html" style="color:var(--br)">手引・マニュアル</a>へ。</p>
+ <div class="export-wrap">
+  <button type="button" id="exportBtn" class="export-btn">📥 日本語版マスターExcel (.xlsx) を書き出す</button>
+ </div>
+</section>
+</main>
+
+<script>
+let SPOTS={},figures=[];
+async function loadData(){
+  const [sp,fj]=await Promise.all([
+    fetch('data/spots.json').then(r=>r.json()),
+    fetch('data/figures.json').then(r=>r.json())
+  ]);
+  SPOTS=Object.fromEntries(sp.items.map(x=>[x.id,x.n]));
+  figures=fj.items;
+  init();
+}
+loadData();
+function init(){
+
+const rClass={crown:"cr",sword:"sw",spirit:"sp",art:"ar"};
+const byId=Object.fromEntries(figures.map(f=>[f.id,f]));
+const byJa=Object.fromEntries(figures.map(f=>[f.ja,f.id]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let fRole='all',fAct='all';
+
+function render(){
+  const list=document.getElementById('list');
+  list.innerHTML=figures.map(f=>{
+    const hide=(fRole!=='all'&&f.role!==fRole)||(fAct!=='all'&&String(f.act)!==fAct);
+    const rc=rClass[f.role];
+    const relChips=f.rel.map(r=>{
+      const tid=byJa[r];
+      return tid?`<button type="button" class="chip link" onclick="jumpTo('${tid}')">↳ ${esc(r)}</button>`:`<span class="chip">${esc(r)}</span>`;
+    }).join('');
+    const spotList=f.spots.map(sid=>`<div class="visit"><a href="/app.html#spot=${sid}" class="spotlink" data-spot="${sid}">${esc(SPOTS[sid]||sid)}</a><span>${sid}</span></div>`).join('');
+    const q=encodeURIComponent(f.ja);
+    return `
+<section class="act k${f.act}${hide?' hidden':''}" id="fig-${f.id}" data-role="${f.role}" data-act="${f.act}">
+ <div class="vertical-act"><span>${f.actJa}</span></div>
+ <details>
+  <summary>
+   <div class="summary-content">
+    <div class="row-head">
+     <i class="role-dot ${f.role}" aria-hidden="true"></i>
+     <span class="acttitle">${esc(f.ja)}</span>
+     <span class="enname">${esc(f.en)}</span>
+     <span class="divider">|</span>
+     <span class="era">${esc(f.dates)}</span>
+    </div>
+    <p class="lead">${esc(f.title)}</p>
+    <div class="mini ${rc}"><b>功績</b><span>${esc(f.impact)}</span></div>
+    <div class="mini ky"><b>京都</b><span>${esc(f.kyoto)}</span></div>
+   </div>
+   <span class="chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="detail">
+   <p class="intro">${esc(f.origin)}</p>
+   <div class="detailgrid">
+    <section class="lane ${rc}"><h3>主な功績</h3><p>${esc(f.impact)}</p></section>
+    <section class="lane ky"><h3>京都への意義</h3><p>${esc(f.kyoto)}</p></section>
+   </div>
+   <div class="diff"><h3>同時代の世界</h3><p>${esc(f.world)}</p></div>
+   <div class="closing"><strong>遺したもの</strong>${esc(f.legacy)}</div>
+   <div class="people"><h4>ゆかりの人物</h4><div class="chips">${relChips}</div></div>
+   <section class="visits"><h3>ゆかりの名所</h3>${spotList}</section>
+   <div class="extlinks">
+    <a href="https://ja.wikipedia.org/wiki/${q}" target="_blank" rel="noopener">Wikipedia ↗</a>
+    <a href="https://kotobank.jp/word/${q}" target="_blank" rel="noopener">コトバンク ↗</a>
+    <a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Google検索 ↗</a>
+   </div>
+  </div>
+ </details>
+</section>`;
+  }).join('');
+  list.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{
+    if(d.open)list.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false;});
+  }));
+}
+
+function jumpTo(id){
+  fRole='all';fAct='all';
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('on',b.dataset.role==='all'||b.dataset.act==='all'));
+  render();
+  const el=document.getElementById('fig-'+id);
+  if(el){el.querySelector('details').open=true;setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50);}
+}
+
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.fbtn');if(!b)return;
+  if(b.dataset.role){fRole=b.dataset.role;document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('on',x===b));}
+  else if(b.dataset.act){fAct=b.dataset.act;document.querySelectorAll('[data-act]').forEach(x=>x.classList.toggle('on',x===b));}
+  render();
+});
+
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const rLabel={crown:"CROWN (権威)",sword:"SWORD (権力)",spirit:"SPIRIT (精神・信仰)",art:"ART & CULTURE"};
+  const rows=figures.map(f=>({
+    "Figure_ID":f.id,
+    "Name (English)":f.en,
+    "Name (Japanese)":f.ja,
+    "Dates / Era":f.dates,
+    "Role Category":rLabel[f.role],
+    "Scenario Act":"ACT "+["I","II","III","IV","V","VI"][f.act-1],
+    "Birth & Origin":f.origin,
+    "Title / Role":f.title,
+    "Major Achievements":f.impact,
+    "Significance to Kyoto":f.kyoto,
+    "Contemporary World Context":f.world,
+    "Core Legacy":f.legacy,
+    "Closely Related Figures":f.rel.join("、"),
+    "Connected Kyoto Landmarks":f.spots.map(sid=>`${SPOTS[sid]||sid} (${sid})`).join("; "),
+    "Wikipedia (JA)":`https://ja.wikipedia.org/wiki/${encodeURIComponent(f.ja)}`,
+    "Kotobank Search":`https://kotobank.jp/word/${encodeURIComponent(f.ja)}`,
+    "Google Search":`https://www.google.com/search?q=${encodeURIComponent(f.ja)}`
+  }));
+  const ws=XLSX.utils.json_to_sheet(rows);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,"Kyoto_Figures_Japanese");
+  XLSX.writeFile(wb,"Kyoto_Figures_Master_37_JA.xlsx");
+});
+
+render();
+if(location.hash&&location.hash.startsWith('#fig-')){jumpTo(location.hash.replace('#fig-',''));}
+}
+
+(function(){
+  const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(x){return d}};
+  let th=ls('kst','auto');
+  const dark=()=>th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const apply=()=>{if(th==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=th;const tc=document.getElementById('tc');if(tc)tc.content=dark()?'#101226':'#EEEFE6'};
+  apply();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
+  addEventListener('storage',e=>{if(e.key==='kst'){th=ls('kst','auto');apply()}});
+})();
+
+/* 日本語版マニュアル準拠の4タブ・フッターナビ */
+(function(){
+  const nav=document.createElement('nav');
+  nav.style.cssText='position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6;font:calc(15px*var(--fsz,1))/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;';
+  const a=(h,t,s,on)=>`<a href="${h}" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;font-size:calc(13px*var(--fsz,1));font-weight:600;letter-spacing:.3em;text-decoration:none;line-height:1.5;${on?'color:var(--br);border-top:3px solid var(--br);margin-top:-1px':'color:var(--muted)'}">${t}<i style="font-style:normal;font-size:calc(11px*var(--fsz,1));font-weight:600;letter-spacing:.05em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis">${s}</i></a>`;
+  nav.innerHTML=a('./app.html?v=goju','名所','索引')+a('./app.html?v=cat','事柄','年代別')+a('./index.html','背景','物語')+a('./art.html','美術','工芸史')+a('./figures.html','人物','索引',true);
+  document.body.appendChild(nav);
+  document.body.style.paddingBottom='calc(96px + env(safe-area-inset-bottom,0px))';
+})();
+</script>
+
+<!-- テキスト選択Lookup（日本語版リソース準拠） -->
+<div id="sel" style="position:fixed;left:50%;transform:translateX(-50%);bottom:72px;z-index:99;display:none"><button id="selbtn" style="background:var(--k3);color:#fff;border-radius:999px;padding:8px 18px;font:600 13.5px/1.4 Georgia,'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;border:0;box-shadow:0 3px 12px rgba(0,0,0,0.2)"></button></div>
+<div id="lk" style="position:fixed;inset-inline:0;bottom:0;max-height:70vh;overflow:auto;background:var(--surface2);color:var(--ink);border-top:3px double var(--br);padding:14px 16px;z-index:98;display:none;font-family:var(--font-sans);"></div>
+<script>
+(function(){
+  const sel=document.getElementById('sel'),btn=document.getElementById('selbtn'),lk=document.getElementById('lk');
+  let cur='';
+  document.addEventListener('selectionchange',()=>{
+    const g=getSelection(),tx=g?String(g).trim():'';
+    if(tx.length>=2&&tx.length<=30&&document.querySelector('main').contains(g.anchorNode)){cur=tx;btn.textContent='調べる：「'+tx+'」';sel.style.display='block'}
+    else{sel.style.display='none';cur=''}
+  });
+  btn.addEventListener('click',()=>{
+    if(!cur)return;
+    const q=encodeURIComponent(cur),A=(h,l)=>`<a target="_blank" rel="noopener" href="${h}" style="display:inline-block;margin:4px 14px 4px 0;color:var(--br);font-weight:600">${l}</a>`;
+    lk.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;font-size:calc(16px*var(--fsz,1))"><b style="font-family:var(--font-serif)">${esc(cur)}</b><button id="lkx" style="border:0;background:none;font-size:calc(20px*var(--fsz,1));color:var(--ink);cursor:pointer">×</button></div>
+    <div style="margin:10px 0;font-size:calc(13px*var(--fsz,1))">${A('https://www.google.com/search?q='+q,'Google検索')}${A('https://ja.wikipedia.org/w/index.php?search='+q,'Wikipedia')}${A('https://cir.nii.ac.jp/all?q='+q,'CiNii')}${A('https://www.google.com/search?q='+q+'+site:kunishitei.bunka.go.jp','国指定文化財等DB')}${A('https://www.google.com/maps/search/?api=1&query='+q+'+京都','地図')}</div>`;
+    lk.style.display='block';
+    document.getElementById('lkx').addEventListener('click',()=>{lk.style.display='none'});
+    const g=getSelection();if(g)g.removeAllRanges();sel.style.display='none';
+  });
+  document.addEventListener('click',ev=>{
+    const a=ev.target.closest('a.spotlink');if(!a)return;ev.preventDefault();
+    location.href='/app.html#spot='+a.dataset.spot;
+  });
+})();
+
+// ---- 文字サイズ（A+ ボタン。標準→大→特大の3段階）----
+const FSZ=[1,1.15,1.3];
+let fszIdx=0;
+try{fszIdx=JSON.parse(localStorage.getItem('ksfz'))||0}catch(x){fszIdx=0}
+function applyFsz(){document.documentElement.style.setProperty('--fsz',FSZ[fszIdx]||1);document.querySelectorAll('.fszbtn').forEach(b=>b.classList.toggle('on',fszIdx>0))}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fsz]');if(!b)return;fszIdx=(fszIdx+1)%FSZ.length;try{localStorage.setItem('ksfz',JSON.stringify(fszIdx))}catch(x){}applyFsz()});
+applyFsz();
+</script>
+</body>
+</html>

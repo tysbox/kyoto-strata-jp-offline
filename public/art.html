@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEEFE6" id="tc">
+<title>種子と花実の都 — 京都の美を生んだ六つの素材</title>
+<style>
+:root{--bg:#EEEFE6;--surface:#F5F6ED;--surface2:#FAFBF2;--ink:#2B2F36;--muted:#5C6169;--line:#D2D4C6;--br:#7a5810;
+--seed:#5f7f3a;--seedbg:#edf1e1;--seedtx:#4d6a2e;--bloom:#b5495b;--bloombg:#f7e9eb;--bloomtx:#9c3d4e;
+--k1:#8b5e3c;--k2:#4a7c8c;--k3:#7b5ea7;--k4:#c9971f;--k5:#5a7d3a;--k6:#b5543c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101226;--surface:#202446;--surface2:#2B3058;--ink:#E7E5EF;--muted:#B9B8D4;--line:#343A66;--br:#E0BB68;
+--seed:#9dbb6a;--seedbg:#262b1c;--seedtx:#b8d18a;--bloom:#d97f8d;--bloombg:#2e2226;--bloomtx:#e3a3ae;
+--k1:#b98a63;--k2:#6fa3b3;--k3:#a48cc9;--k4:#d9b04a;--k5:#8aa864;--k6:#d97a5f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101226;--surface:#202446;--surface2:#2B3058;--ink:#E7E5EF;--muted:#B9B8D4;--line:#343A66;--br:#E0BB68;
+--seed:#9dbb6a;--seedbg:#262b1c;--seedtx:#b8d18a;--bloom:#d97f8d;--bloombg:#2e2226;--bloomtx:#e3a3ae;
+--k1:#b98a63;--k2:#6fa3b3;--k3:#a48cc9;--k4:#d9b04a;--k5:#8aa864;--k6:#d97a5f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--fsz,1))/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere}
+main{width:100%;max-width:680px;margin:auto;padding:14px 13px calc(30px + env(safe-area-inset-bottom))}
+.page{scroll-snap-align:start}
+.p1{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:18px 6px}
+.kicker{font-size:calc(11px*var(--fsz,1));letter-spacing:.19em;color:var(--muted);margin:0 0 10px}
+h1.title{font:700 clamp(30px,9.5vw,44px)/1.25 "Yu Mincho",YuMincho,"Hiragino Mincho ProN",serif;letter-spacing:.05em;margin:0 0 14px}
+.title .ta{border-bottom:4px solid var(--seed);padding-bottom:1px}
+.title .ts{border-bottom:4px solid var(--bloom);padding-bottom:1px}
+.subtitle{font:600 clamp(14px,4.2vw,17px)/1.5 "Yu Mincho",YuMincho,serif;letter-spacing:.14em;color:var(--muted);margin:-6px 0 16px}
+.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:calc(11px*var(--fsz,1));font-weight:600;margin:0 0 18px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pre p{font-size:calc(15px*var(--fsz,1));line-height:1.95;margin:0 0 .75em;color:var(--ink)}
+.next{font-size:calc(12px*var(--fsz,1));color:var(--muted);margin:14px 0 0;text-align:right}
+.p2{padding-top:14px;min-height:100vh;min-height:100svh}
+.p2head{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px}
+.p2head b{font:700 15px "Yu Mincho",YuMincho,serif;letter-spacing:.1em}
+.p2head span{font-size:calc(10px*var(--fsz,1));color:var(--muted)}
+.act{position:relative;padding-left:34px;margin:0 0 8px}
+.vertical-act{position:absolute;left:0;top:0;bottom:0;width:31px;background:var(--band);border-radius:8px 0 0 8px;display:flex;align-items:flex-start;justify-content:center;padding:12px 0}
+.vertical-act span{writing-mode:vertical-rl;text-orientation:upright;font:700 18px "Yu Mincho",YuMincho,serif;color:#fff}
+.k1{--band:var(--k1)}.k2{--band:var(--k2)}.k3{--band:var(--k3)}.k4{--band:var(--k4)}.k5{--band:var(--k5)}.k6{--band:var(--k6)}
+details{border:1px solid var(--line);border-radius:0 8px 8px 0;background:var(--surface);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:9px 8px 9px 10px;display:flex;align-items:flex-start;gap:8px}
+summary::-webkit-details-marker{display:none}
+.summary-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.row-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:4px;margin-bottom:2px}
+.diagram{display:flex;align-items:center;gap:2px;margin-right:2px;flex-shrink:0}
+.seed,.bloom{border-radius:50%;display:block}
+.seed{width:8px;height:8px;background:var(--seed)}
+.diagram:after{content:"";order:1;width:6px;height:1.5px;background:var(--muted)}
+.seed{order:0}.bloom{order:2;width:18px;height:18px;background:var(--bloom);box-shadow:0 0 0 3px var(--bloombg)}
+.acttitle{font:700 15px "Yu Mincho",YuMincho,serif;white-space:nowrap}
+.era{font-size:calc(11px*var(--fsz,1));color:var(--muted);white-space:nowrap}
+.divider{color:var(--line);font-size:calc(11px*var(--fsz,1))}
+.lead{font-size:calc(11.5px*var(--fsz,1));line-height:1.5;color:var(--muted);margin:0 0 2px}
+.detail .intro{font-size:calc(13px*var(--fsz,1));line-height:1.75;margin:0 0 12px;color:var(--ink)}
+.prose p{font-size:calc(12.5px*var(--fsz,1));line-height:1.75;margin:0 0 10px}
+.prose p:last-child{margin-bottom:0}
+.prose strong{font-weight:700;color:var(--ink)}
+.status{font-size:calc(10px*var(--fsz,1));color:var(--muted);white-space:nowrap}
+.visits{margin-top:14px}
+.visits h3,.terms h3{font-size:calc(12px*var(--fsz,1));margin:0 0 8px;color:var(--ink)}
+.visit{border-top:1px solid var(--line);padding:9px 0}
+.visit:first-of-type{border-top:0}
+.visit a{font-size:calc(12px*var(--fsz,1));font-weight:700;color:var(--seedtx);text-decoration:underline;text-underline-offset:2px}
+.visit p{font-size:calc(11.5px*var(--fsz,1));line-height:1.55;margin:3px 0 0}
+.visit small{font-size:calc(10px*var(--fsz,1));color:var(--muted)}
+.terms{margin-top:14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.terms ul{padding-left:18px;margin:0}
+.terms li{font-size:calc(11.5px*var(--fsz,1));line-height:1.6;margin:3px 0}
+.closing{margin-top:14px;padding:11px 12px;border-left:3px solid var(--bloom);background:var(--bloombg);font-size:calc(12.5px*var(--fsz,1));line-height:1.7}
+.overview{margin-top:18px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.overview h2{font:700 17px "Yu Mincho",YuMincho,serif;margin:0 0 8px}
+.overview p{font-size:calc(12.5px*var(--fsz,1));line-height:1.7;margin:0 0 8px}
+.overview table{width:100%;border-collapse:collapse;font-size:calc(11px*var(--fsz,1))}
+.overview th,.overview td{border-top:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+.overview th{color:var(--muted);font-weight:600}
+.final-note{font-size:calc(10px*var(--fsz,1));color:var(--muted);line-height:1.6;margin:12px 2px 0}
+.glossary{margin-top:12px}
+.glossary summary{font-size:calc(12px*var(--fsz,1));font-weight:700;padding:10px 12px}
+.glossary table{width:100%;border-collapse:collapse;font-size:calc(11px*var(--fsz,1))}
+.glossary td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.glossary td:first-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+.mini{font-size:calc(11.5px*var(--fsz,1));line-height:1.45;padding:4px 8px;border-radius:5px;display:flex;align-items:flex-start;gap:6px}
+.mini.s{background:var(--seedbg)}.mini.b{background:var(--bloombg)}
+.mini b{flex:0 0 58px;font-size:calc(10.5px*var(--fsz,1));font-weight:700;margin-top:1px}
+.mini.s b{color:var(--seedtx)}.mini.b b{color:var(--bloomtx)}
+.mini span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chevron{color:var(--muted);font-size:calc(18px*var(--fsz,1));transition:transform .15s;margin-top:2px;flex-shrink:0}
+details[open] .chevron{transform:rotate(180deg)}
+.detail{border-top:1px solid var(--line);padding:14px}
+.detailgrid{display:grid;gap:12px}
+.lane{border-radius:6px;padding:12px}
+.lane.s{background:var(--seedbg)}.lane.b{background:var(--bloombg)}
+.lane h3{font-size:calc(12px*var(--fsz,1));margin:0 0 6px}
+.lane.s h3{color:var(--seedtx)}.lane.b h3{color:var(--bloomtx)}
+.lane p{font-size:calc(12.5px*var(--fsz,1));line-height:1.65;margin:0}
+.diff{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;font-size:calc(12.5px*var(--fsz,1));line-height:1.65}
+.diff h3{font-size:calc(12px*var(--fsz,1));margin:0 0 4px;color:var(--muted)}
+.diff p{margin:0}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.people h4{font-size:calc(10.5px*var(--fsz,1));color:var(--muted);font-weight:600;margin:0 0 7px}
+.people .wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:calc(11px*var(--fsz,1));border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:4px 7px;line-height:1.4}
+.footnote{font-size:calc(10px*var(--fsz,1));color:var(--muted);line-height:1.6;margin:15px 2px 0}
+@media(min-width:600px){main{padding:30px 22px 50px}.detailgrid{grid-template-columns:1fr 1fr}.mini{font-size:calc(12px*var(--fsz,1));padding:5px 12px}.prose p{font-size:calc(13px*var(--fsz,1))}.visit p{font-size:calc(12px*var(--fsz,1))}}
+@media(max-width:400px){main{padding:10px 8px 24px}.pre p{font-size:calc(14px*var(--fsz,1));line-height:1.9}.act{padding-left:28px}.vertical-act{width:25px}.vertical-act span{font-size:calc(16px*var(--fsz,1))}.people{grid-template-columns:1fr}.acttitle{font-size:calc(14px*var(--fsz,1))}.era{font-size:calc(10px*var(--fsz,1))}.lead{font-size:calc(11px*var(--fsz,1))}.mini{font-size:calc(11px*var(--fsz,1));gap:4px}.mini b{font-size:calc(9.5px*var(--fsz,1));flex:0 0 54px}.chip{font-size:calc(10.5px*var(--fsz,1));padding:3px 5px}.lane p,.diff{font-size:calc(12px*var(--fsz,1))}}
+.fszbtn{flex:0 0 auto;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid var(--rl);border-radius:4px;padding:2px 8px;color:var(--mu);background:var(--pa);line-height:1.4;cursor:pointer}.fszbtn:hover{border-color:var(--gr);color:var(--gr)}.fszbtn.on{background:var(--gr);color:var(--pa);border-color:var(--gr)}.titlerow{display:flex;align-items:flex-start;gap:10px}.titlerow>h1,.titlerow>h1.title{flex:1;min-width:0}</style>
+</head>
+<body>
+<main>
+<section class="page p1">
+ <p class="kicker">KYOTO</p>
+ <div class="titlerow"><h1 class="title"><span class="ta">種子</span>と<span class="ts">花実</span>の都</h1><button class="fszbtn" data-fsz title="文字サイズ（タップで切替：標準→大→特大）">A+</button></div>
+ <p class="subtitle">外から来たものが、京都で実るまで</p>
+ <div class="legend">
+  <span><i class="dot" style="background:var(--seed)"></i>種子　海外や他の地方から伝わった素材・技</span>
+  <span><i class="dot" style="background:var(--bloom)"></i>花実　京都で育った文化・様式</span>
+ </div>
+ <div class="pre">
+  <p>京都の工芸と美術を、「種子」と「花実」から読み解きます。</p>
+  <p><strong>種子</strong>は、海外や他の地方から伝わった素材や技。<strong>花実</strong>は、それが朝廷、寺社、茶人、町衆などに求められ、京都ならではの様式へと育ったものです。</p>
+  <p>京都は原料の産地ではありません。外から来たものを、注文主と職人が出会い、独自の美へと育ててきた都市です。</p>
+  <p>作品や文献、伝承に残された痕跡をもとに、その歩みを六つの素材から紹介します。</p>
+ </div>
+ <p class="next">六つの素材から、種子が花実へと育つ歩みを見てみましょう ↓</p>
+</section>
+<section class="page p2"><div id="list"><div class="p2head"><b>目録</b><span>項目を開くと本文と訪問先を確認できます</span></div>
+<section class="act k1" id="src-1">
+ <div class="vertical-act"><span>木</span></div>
+ <details>
+  <summary>
+   <div class="summary-content">
+    <div class="row-head">
+     <div class="diagram" aria-hidden="true"><i class="seed"></i><i class="bloom"></i></div>
+     <span class="acttitle">優美と力強さ</span><span class="divider">|</span><span class="era">平安〜鎌倉</span>
+    </div>
+    <p class="lead">貴族の浄土への憧れと武家の力強さへの需要が、仏像の造形美と仏師の工房を発展させました。</p>
+    <div class="mini s"><b>種　子</b><span>唐の仏教美術と木彫技術</span></div>
+    <div class="mini b"><b>花　実</b><span>寄木造・定朝の工房・慶派</span></div>
+   </div>
+   <span class="chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="detail">
+   <p class="intro">京都の寺院を訪れると、数え切れないほどの仏像に出会います。しかし、その多くは一人の天才的な彫刻家が最初から最後まで作ったものではありません。仏像を専門に制作する工房と、そこに集まる職人たちの仕事によって生み出されてきました。</p>
+   <div class="detailgrid">
+    <section class="lane s"><h3>種　子</h3><div class="prose"><p>平安時代のはじめ、遣唐使の時代に、唐の密教とともに仏像の造形と、木で彫る技が入ってきました。</p></div></section>
+    <section class="lane b"><h3>花　実</h3><div class="prose"><p>平安時代、貴族たちは自らの邸宅や寺院に、穏やかで優美な仏の姿を求めました。こうした需要に応えて発展したのが、複数の木材を組み合わせて大きな仏像をつくる<strong>寄木造</strong>です。仏師・定朝とその工房は、この技法を高度に発展させ、平等院鳳凰堂（京都府宇治市）の阿弥陀如来像に代表される優美な仏像様式を生み出しました。</p><p>鎌倉時代になると、武士や新しい寺院の注文を背景に、運慶・快慶ら<strong>慶派</strong>の仏師たちが活躍します。力強く写実的な表現は、それまでの貴族的な仏像とは異なる時代の感覚を映し出しました。仏像の表情や身体つきにも、誰が何を求めた時代なのかが表れているのです。</p><p>こうした工房の技術は、師から弟子へ、世代から世代へと受け継がれました。東寺の<strong>弘法市</strong>など、寺社の境内に職人や古美術商が集まる市にも、京都における宗教とものづくりの長い関係を見ることができます。</p></div></section>
+   </div>
+   <div class="diff"><h3>他の地域との比較</h3><p>中国の龍門石窟のように岩を彫る仏と違い、京都の仏は木を組んでつくります。軽くて運びやすく、修理もしやすい方法です。分業の工房が注文に応えた点は、ヨーロッパの工房制と似ています<span class="status">（類似）</span>。</p></div>
+   <div class="closing"><strong>この素材が語ること</strong><br>木が語るのは、個人の才能だけではなく、注文する社会と、それに応える職人集団が一つの美術様式をつくり上げた歴史です。</div>
+   <div class="people">
+    <section><h4>受け手（誰が求めたか）</h4><div class="chips"><span class="chip">寺院</span><span class="chip">朝廷・公家</span><span class="chip">武家</span></div></section>
+    <section><h4>文化を形づくったもの</h4><div class="chips"><span class="chip">寄木造</span><span class="chip">定朝とその工房</span><span class="chip">慶派</span><span class="chip">東寺講堂の立体曼荼羅</span></div></section>
+   </div>
+   <section class="visits"><h3>京都で鑑賞・参観できる実例</h3><div class="visit"><a href="/app.html#spot=S001" class="spotlink" data-spot="S001">東寺・講堂</a><p>大日如来を中心とする21体の仏像で構成された立体曼荼羅を鑑賞できます。</p></div><div class="visit"><a href="/app.html#spot=S004" class="spotlink" data-spot="S004">三十三間堂</a><p>千手観音立像1,001体と、風神・雷神像などを拝観できます。</p></div><div class="visit"><a href="/app.html#spot=S003" class="spotlink" data-spot="S003">平等院・鳳凰堂</a><p>定朝作の阿弥陀如来坐像と、鳳凰堂内部・鳳翔館の文化財を鑑賞できます。宇治市にあります。</p></div><div class="visit"><a href="/app.html#spot=S182" class="spotlink" data-spot="S182">神護寺・金堂</a><p>本尊の薬師如来立像は、台座の心木まで一材から彫り出した一木造の代表例です。金堂で拝観できます。高雄の山中にあり、境内の拝観時間・料金を事前に確認してください。</p></div></section>
+  </div>
+ </details>
+</section>
+<section class="act k2" id="src-2">
+ <div class="vertical-act"><span>紙</span></div>
+ <details>
+  <summary>
+   <div class="summary-content">
+    <div class="row-head">
+     <div class="diagram" aria-hidden="true"><i class="seed"></i><i class="bloom"></i></div>
+     <span class="acttitle">贈答と風流</span><span class="divider">|</span><span class="era">平安〜江戸</span>
+    </div>
+    <p class="lead">宮廷での和歌の贈答や寺社の祈り、やがて町衆の出版文化へと用途が広がり、紙の美意識が育ちました。</p>
+    <div class="mini s"><b>種　子</b><span>中国の製紙・墨・写経</span></div>
+    <div class="mini b"><b>花　実</b><span>料紙装飾・檜扇・京扇子</span></div>
+   </div>
+   <span class="chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="detail">
+   <p class="intro">平安時代の宮廷では、和歌を贈ることは単に言葉を伝えることではありませんでした。どのような歌を詠むかだけでなく、どんな色の紙を選び、どのように文字を書き、どんな装飾を施すかまでが、贈る人の教養や感性を表していました。</p>
+   <div class="detailgrid">
+    <section class="lane s"><h3>種　子</h3><div class="prose"><p>紙と墨の製法は中国で生まれ、写経とともに日本に入りました。遣唐使の時代には、紙の技術と、書の手本も流入しました。</p></div></section>
+    <section class="lane b"><h3>花　実</h3><div class="prose"><p>同じ和歌でも、季節に合わせた色の紙に金銀の装飾を施し、美しい筆跡で書けば、まったく異なる印象になります。紙は文字を載せるための道具から、書、色彩、装飾が一体となった美術作品へと広がっていきました。</p><p>一方、宮廷で使われた扇も、京都の工芸文化を育てました。宮廷の扇の原型は、薄い檜の板を綴じた<strong>檜扇</strong>です。のちに、骨に紙を貼って折り畳める紙の扇が生まれ、絵や文様を楽しむ小さな美術空間にもなりました。こうした歴史を背景に、京都では京扇子の技術が発展していきます。</p><p>紙の役割は宮廷だけにとどまりません。寺院では経典や<strong>写経</strong>、祈祷札に使われ、商業や出版が発展した江戸時代には、書物や版画を通じて広く人々の生活に入り込んでいきました。</p></div></section>
+   </div>
+   <div class="diff"><h3>他の地域との比較</h3><p>宗教と貴族の世界で紙面を飾る点では、西洋の装飾写本と似ています。ただし、直接の影響ではなく、偶然の類似です。京都では、絵を挿し込むよりも、紙の色、金銀、文字と余白の構成で見せる傾向があります<span class="status">〔解釈〕</span>。折り畳み扇は日本で生まれ、のち中国などに伝わったとされます<span class="status">〔通説〕</span>。</p></div>
+   <div class="closing"><strong>この素材が語ること</strong><br>京都の紙文化の面白さは、紙そのものの美しさだけでなく、書く、贈る、祈る、読むという人間の行為が、紙を通じて一つの文化に結びついたことにあります。</div>
+   <div class="people">
+    <section><h4>受け手（誰が求めたか）</h4><div class="chips"><span class="chip">宮廷・貴族</span><span class="chip">寺社</span><span class="chip">町衆</span></div></section>
+    <section><h4>文化を形づくったもの</h4><div class="chips"><span class="chip">料紙装飾</span><span class="chip">檜扇</span><span class="chip">京扇子</span><span class="chip">写経</span></div></section>
+   </div>
+   <section class="visits"><h3>京都で鑑賞・参観できる実例</h3><div class="visit"><a href="https://kmtc.jp/exhibition/" target="_blank" rel="noopener">京都伝統産業ミュージアム</a><p>京扇子・京唐紙・色紙・短冊など、京都の紙に関わる工芸と制作工程をまとめて見られます。</p></div><div class="visit"><a href="https://www.kyosendo.co.jp/" target="_blank" rel="noopener">京扇堂</a><p>京扇子の仕上げ工程の見学や、扇面の絵付け体験を受け付けています。見学・体験は事前確認・予約をおすすめします。</p></div><div class="visit"><a href="https://www.kyohaku.go.jp/jp/exhibitions/" target="_blank" rel="noopener">京都国立博物館</a><p>和歌懐紙や料紙装飾などの書跡・工芸作品が展示されることがあります。作品・展示期間は入館前に確認してください。</p></div><div class="visit"><a href="/app.html#spot=S016" class="spotlink" data-spot="S016">西本願寺・本願寺本『三十六人家集』</a><p>国宝37帖。平安時代の料紙装飾と書の美を伝える作品です。原本は常時公開ではありません。境内の建築を参観しつつ、原本の展示情報は公式の名宝案内・展覧会情報で確認してください。</p></div></section>
+  </div>
+ </details>
+</section>
+<section class="act k3" id="src-3">
+ <div class="vertical-act"><span>糸</span></div>
+ <details>
+  <summary>
+   <div class="summary-content">
+    <div class="row-head">
+     <div class="diagram" aria-hidden="true"><i class="seed"></i><i class="bloom"></i></div>
+     <span class="acttitle">格式と競争</span><span class="divider">|</span><span class="era">古代〜近代</span>
+    </div>
+    <p class="lead">秦氏ら渡来系の人々が関わった養蚕・機織りの技は、朝廷や寺社の需要、祇園祭で町衆が競う華やかさのなかで育ちました。</p>
+    <div class="mini s"><b>種　子</b><span>渡来の養蚕・機織り、唐や明の絹</span></div>
+    <div class="mini b"><b>花　実</b><span>有職文様・西陣織・山鉾の懸装品</span></div>
+   </div>
+   <span class="chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="detail">
+   <p class="intro">京都の織物には、二つの異なる世界が織り込まれています。一つは、宮廷や武家が求めた格式と伝統。もう一つは、<strong>町衆</strong>が自分たちの財力と美意識を競い合った華やかさです。</p>
+   <div class="detailgrid">
+    <section class="lane s"><h3>種　子</h3><div class="prose"><p>秦氏などの渡来系氏族は、山城地域で養蚕や機織りに関わったと伝えられています。のちには唐や明の絹織物と生糸も入りました。京都は絹の産地ではありませんが、外から入った糸と技に、意匠と格式を重ねました。</p></div></section>
+    <section class="lane b"><h3>花　実</h3><div class="prose"><p>宮廷では、装束に使う色や文様にも一定の決まりがありました。季節や身分によって使い分けられる<strong>有職文様</strong>は、単なる装飾ではなく、着る人の立場や教養を示すものでした。こうした高度な織物への需要は、京都の織物職人たちの技術を磨く大きな力となりました。</p><p>その技術は、やがて西陣を中心とする織物産業へと発展します。応仁の乱による職人たちの離散と、その後の復興を経て、西陣は多くの工程を分業する織物の一大生産地となりました。</p><p>さらに、京都の織物文化を象徴するのが祇園祭です。<strong>山鉾</strong>を飾る<strong>懸装品</strong>には、国内の精巧な織物だけでなく、中国やヨーロッパなどから伝わった貴重な織物も取り入れられました。町衆たちは、それぞれの山鉾を美しく飾るために財力と審美眼を競い合い、祭りの空間を壮麗な工芸の展示場へと変えていきました。</p><p>一方、西陣の織物は、祭りだけでなく、能の装束、寺院の法衣、茶道具を包む<strong>仕覆</strong>など、さまざまな場面で使われてきました。</p></div></section>
+   </div>
+   <div class="diff"><h3>他の地域との比較</h3><p>フランスのリヨンは、西洋の絹織物の中心地でした。西陣は1873年にリヨンのジャガード織機を取り入れており、直接の関係があります。リヨンが王権の需要と産業化へ進んだのに対し、西陣は寺社・公家・町衆の少量多品種の注文と、手仕事を併せ持ちました<span class="status">〔解釈〕</span>。</p></div>
+   <div class="closing"><strong>この素材が語ること</strong><br>京都の織物は、上から与えられた格式を守るだけでなく、町衆が自らの美意識を競い、海外の文化まで取り込みながら発展させた文化でもあるのです。</div>
+   <div class="people">
+    <section><h4>受け手（誰が求めたか）</h4><div class="chips"><span class="chip">朝廷・公家</span><span class="chip">寺社</span><span class="chip">能</span><span class="chip">町衆（祇園祭）</span></div></section>
+    <section><h4>文化を形づくったもの</h4><div class="chips"><span class="chip">有職文様</span><span class="chip">西陣織</span><span class="chip">山鉾の懸装品</span><span class="chip">仕覆</span></div></section>
+   </div>
+   <section class="visits"><h3>京都で鑑賞・参観できる実例</h3><div class="visit"><a href="/app.html#spot=S028" class="spotlink" data-spot="S028">西陣織会館</a><p>西陣織の史料・作品展示に加え、職人の実演や手織り体験を見学できます。</p></div><div class="visit"><a href="/app.html#spot=S087" class="spotlink" data-spot="S087">祇園祭・宵山</a><p>山鉾町の会所飾りで懸装品や御神体を鑑賞できます。毎年7月の限られた期間です。</p></div><div class="visit"><a href="https://kmtc.jp/exhibition/" target="_blank" rel="noopener">京都伝統産業ミュージアム</a><p>西陣織を含む京都の染織工芸を、素材・道具・制作工程とともに見られます。</p></div><div class="visit"><a href="/app.html#spot=S213" class="spotlink" data-spot="S213">木嶋坐天照御魂神社（蚕ノ社）</a><p>境内東側の養蚕神社に、養蚕・織物の祖神を祀ります。秦氏が養蚕や織物に関わったという由緒・伝承をたどる場所です。伝承として紹介される内容と、史料で確認できる事実は区別してご覧ください。</p></div></section>
+  </div>
+ </details>
+</section>
+<section class="act k4" id="src-4">
+ <div class="vertical-act"><span>金</span></div>
+ <details>
+  <summary>
+   <div class="summary-content">
+    <div class="row-head">
+     <div class="diagram" aria-hidden="true"><i class="seed"></i><i class="bloom"></i></div>
+     <span class="acttitle">権威と侘び</span><span class="divider">|</span><span class="era">室町〜桃山</span>
+    </div>
+    <p class="lead">将軍や天下人は金で権威を示し、茶人は鉄の釜などに素材そのものの静かな美を見いだしました。</p>
+    <div class="mini s"><b>種　子</b><span>仏教の荘厳・日明貿易の富</span></div>
+    <div class="mini b"><b>花　実</b><span>金閣・黄金の茶室・鉄の茶釜</span></div>
+   </div>
+   <span class="chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="detail">
+   <p class="intro">京都の美術において、金は単なる高価な装飾材料ではありませんでした。時代によって、金に託された意味も、その見せ方も変化してきました。</p>
+   <div class="detailgrid">
+    <section class="lane s"><h3>種　子</h3><div class="prose"><p>京都は金属を産する土地ではありません。室町時代の日明貿易では、日本が刀剣・銅・硫黄などを輸出し、明から唐物や銭、生糸を得ました。金属は、貿易の通貨でもありました。</p></div></section>
+    <section class="lane b"><h3>花　実</h3><div class="prose"><p>仏教美術では、金は仏の尊さや浄土の輝きを表すために使われました。寺院の仏像や仏具、装飾には、現実の世界を超えた聖なる世界を目に見える形にする役割がありました。</p><p>一方、足利義満が造営した金閣は、金の輝きを政治的・文化的な権威の表現として用いた象徴的な建築です。義満は、明から日本国王に封じられてもいます（1402年）。なお、現在の金閣は1950年の火災のあと、1955年に再建されたものです。さらに桃山時代には、豊臣秀吉の黄金の茶室に代表されるように、金は天下人の威勢や豪華な文化を演出する素材にもなりました。この茶室は、御所での茶会（1585年）にも用いられたと伝わります<span class="status">〔通説〕</span>。</p><p>しかし、京都の美意識は、こうした華やかな装飾だけで発展したわけではありません。茶の湯では、鉄の釜や使い込まれた道具が持つ質感、時間の痕跡、静かな存在感も尊ばれました。豪華な金の茶室と、簡素な茶室に置かれた鉄釜は、同じ時代にも異なる美の価値が存在したことを示しています。</p><p>なお、寺社の<strong>神輿</strong>を飾る<strong>錺金物</strong>なども、京都の祭礼を支える金工の一領域です。ただし、その技術史は室町〜桃山に限らず、時代をまたいで続いてきたものです。ここでは、金閣や黄金の茶室と同時代の事例としてではなく、京都の金工文化の広がりを示す補助例として位置づけます。</p></div></section>
+   </div>
+   <div class="diff"><h3>他の地域との比較</h3><p>神と王の権威を金で示す点は、ヨーロッパの教会や宮殿と似ています<span class="status">（類似）</span>。一方、同じ都市の茶室では、金を抑えて鉄の静けさを尊ぶ方向に進みました<span class="status">〔解釈〕</span>。京都は、金属の産地ではなく、加工と意匠の側にあった都市です。</p></div>
+   <div class="closing"><strong>この素材が語ること</strong><br>京都の金工と装飾文化が語るのは、豪華さと簡素さのどちらかが勝った歴史ではありません。権威を目に見える形にする美と、素材の質感や時間の積み重ねを味わう美が、同じ都市の中で育ってきた歴史です。</div>
+   <div class="people">
+    <section><h4>受け手（誰が求めたか）</h4><div class="chips"><span class="chip">寺院</span><span class="chip">将軍・天下人</span><span class="chip">茶人</span><span class="chip">神社の祭礼</span></div></section>
+    <section><h4>文化を形づくったもの</h4><div class="chips"><span class="chip">金閣</span><span class="chip">黄金の茶室</span><span class="chip">鉄の茶釜</span><span class="chip">錺金物（時代をまたぐ金工）</span></div></section>
+   </div>
+   <section class="visits"><h3>京都で鑑賞・参観できる実例</h3><div class="visit"><a href="/app.html#spot=S011" class="spotlink" data-spot="S011">鹿苑寺（金閣寺）</a><p>舎利殿の二層・三層を覆う金箔と、建築様式の重なりを実際に見ることができます。</p></div><div class="visit"><a href="https://www.kyohaku.go.jp/jp/exhibitions/" target="_blank" rel="noopener">京都国立博物館</a><p>金工・茶釜・金銀を用いた染織品などの展示が行われます。展示替えがあるため、開催中の展示を確認してください。</p></div><div class="visit"><a href="https://kmtc.jp/exhibition/" target="_blank" rel="noopener">京都伝統産業ミュージアム</a><p>金属工芸・京象嵌・数寄屋金具など、京都の金属工芸の技と作品を見られます。</p></div><div class="visit"><a href="https://namikawa-kyoto.jp/" target="_blank" rel="noopener">並河靖之七宝記念館</a><p>明治期の七宝家・並河靖之の作品と、細密な有線七宝の技を鑑賞できます。旧邸宅と庭も含めて、工芸を支えた制作・生活空間に触れられます。開館日・展示内容を公式サイトで確認してください。</p></div></section>
+  </div>
+ </details>
+</section>
+<section class="act k5" id="src-5">
+ <div class="vertical-act"><span>茶</span></div>
+ <details>
+  <summary>
+   <div class="summary-content">
+    <div class="row-head">
+     <div class="diagram" aria-hidden="true"><i class="seed"></i><i class="bloom"></i></div>
+     <span class="acttitle">個性と型</span><span class="divider">|</span><span class="era">鎌倉〜江戸</span>
+    </div>
+    <p class="lead">茶人が生み出した美意識や作法が、家元制度によって型となり、職人の技とともに継承されました。</p>
+    <div class="mini s"><b>種　子</b><span>宋の茶種と飲み方・唐物</span></div>
+    <div class="mini b"><b>花　実</b><span>侘び茶・待庵・家元制度</span></div>
+   </div>
+   <span class="chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="detail">
+   <p class="intro">京都の茶の湯は、単にお茶を飲む習慣から生まれたものではありません。空間、道具、建築、料理、作法を一つに結びつけた総合的な文化です。</p>
+   <div class="detailgrid">
+    <section class="lane s"><h3>種　子</h3><div class="prose"><p>茶を飲む習慣は、平安時代初めの文献にも見られます。ただし、当時の喫茶法は、後世の抹茶を点てる作法と同じではありません。粉末にした茶を湯で点てる<strong>点茶法</strong>は、鎌倉時代に栄西らが宋から伝えた茶の知識や飲み方とともに広まり、禅寺や上層社会に受け入れられました。その後、室町時代には将軍や貴族の間で、<strong>唐物</strong>の茶道具を珍重する豪華な茶の文化が発展します。</p></div></section>
+    <section class="lane b"><h3>花　実</h3><div class="prose"><p>これに対して、村田珠光、武野紹鷗を経て千利休へとつながる流れでは、簡素な空間や道具の中に美を見いだす茶の湯が深められました。利休の作と伝わる二畳の茶室・待庵は、その象徴的な存在です。広さや豪華さではなく、限られた空間の中で人と人が向き合うことに価値を置いたのです。</p><p>しかし、茶の湯の文化は、優れた茶人の個性だけで成り立っていたわけではありません。茶碗をつくる陶工、釜をつくる釜師、漆器をつくる塗師、竹を加工する職人など、多くの専門家の仕事が必要でした。</p><p>江戸時代には千家をはじめとする<strong>家元</strong>制度が整い、茶の湯の作法や美意識、道具の好みが次の世代へと伝えられていきます。家元は単に作法を教える存在ではなく、道具の注文や評価を通じて、職人の仕事にも大きな影響を与えました。</p><p>現在の京都でも、<strong>献茶式</strong>や寺社での茶会などを通じて、茶の湯は宗教、祭礼、地域文化と結びついています。</p></div></section>
+   </div>
+   <div class="diff"><h3>他の地域との比較</h3><p>宋の抹茶の飲み方は、中国では明の時代に主流でなくなり、日本の茶の湯の型として残ったとされます<span class="status">〔通説〕</span>。美意識を「家」で継ぐ家元の仕組みは、西洋の工房やギルドと似た面もありますが、作法・道具・空間を一つの型にまとめた点が特徴です<span class="status">〔解釈〕</span>。</p></div>
+   <div class="closing"><strong>この素材が語ること</strong><br>京都の茶の湯が生み出したのは、一つの美しい作法だけではありません。個人の美意識を共有できる型にし、それを支える職人と流派のネットワークを世代を超えて維持する文化の仕組みだったのです。</div>
+   <div class="people">
+    <section><h4>受け手（誰が求めたか）</h4><div class="chips"><span class="chip">禅寺</span><span class="chip">将軍・武家</span><span class="chip">茶人</span><span class="chip">家元</span></div></section>
+    <section><h4>文化を形づくったもの</h4><div class="chips"><span class="chip">侘び茶</span><span class="chip">待庵</span><span class="chip">家元制度</span><span class="chip">茶道具を担う職人</span></div></section>
+   </div>
+   <section class="visits"><h3>京都で鑑賞・参観できる実例</h3><div class="visit"><a href="https://www.urasenke.or.jp/textc/gallery/" target="_blank" rel="noopener">茶道資料館</a><p>茶碗・花入・掛物などの茶道具、茶室の原寸大模型を鑑賞でき、呈茶席で抹茶も味わえます。</p></div><div class="visit"><a href="/app.html#spot=S015" class="spotlink" data-spot="S015">妙喜庵・待庵（大山崎）</a><p>千利休作と伝わる国宝の二畳茶室です。拝観は要予約で、希望日の1か月前までに往復はがきで申し込みます。大山崎町にあります。</p></div><div class="visit"><a href="https://www.kyohaku.go.jp/jp/exhibitions/" target="_blank" rel="noopener">京都国立博物館</a><p>茶碗・茶入・茶釜などの名品が企画展示されます。展示内容と会期は事前に確認してください。</p></div><div class="visit"><a href="https://www.raku-yaki.or.jp/" target="_blank" rel="noopener">樂美術館</a><p>初代長次郎以来の樂家歴代の茶碗を中心に、茶道工芸品や関係資料を展示しています。樂焼の造形と、茶人の美意識に応えてきた作り手の個性を見比べられます。展示替え期間・開館日を確認してください。</p></div></section>
+  </div>
+ </details>
+</section>
+<section class="act k6" id="src-6">
+ <div class="vertical-act"><span>土</span></div>
+ <details>
+  <summary>
+   <div class="summary-content">
+    <div class="row-head">
+     <div class="diagram" aria-hidden="true"><i class="seed"></i><i class="bloom"></i></div>
+     <span class="acttitle">好みと創意</span><span class="divider">|</span><span class="era">平安〜江戸</span>
+    </div>
+    <p class="lead">宮廷・茶人・文人など注文主の好みが陶工の創意を刺激し、多彩な京焼の表現を育てました。</p>
+    <div class="mini s"><b>種　子</b><span>唐・宋の陶磁器と技術</span></div>
+    <div class="mini b"><b>花　実</b><span>京焼・清水焼・仁清と乾山</span></div>
+   </div>
+   <span class="chevron" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="detail">
+   <p class="intro">京都の陶磁器文化には、少し意外な特徴があります。京都は、良質な陶土を大量に産出することで発展した代表的な陶磁器産地とは異なります。それでも、京焼・清水焼をはじめとする多彩な陶芸文化が育ってきました。</p>
+   <div class="detailgrid">
+    <section class="lane s"><h3>種　子</h3><div class="prose"><p>平安時代には唐の施釉陶器の影響を受けた緑釉の陶器が生まれ、鎌倉以降は宋の天目や青磁が唐物として入りました。京都は、外から来た器と技を集め、茶の湯の需要のなかで独自の焼き物に変えていきました。</p></div></section>
+    <section class="lane b"><h3>花　実</h3><div class="prose"><p>その背景には、寺院、宮廷、茶人、文人、商人など、多様な注文主が集まる都市の性格があります。</p><p>例えば、江戸時代前期（17世紀中頃）の野々村仁清は、華やかな色絵と洗練された造形によって、京都の陶芸に新しい表現をもたらしました。尾形乾山は、兄・光琳との協働などを通じて、絵画と器のデザインを結びつけた作品を生み出します。そこには、単に使うための器ではなく、鑑賞する美術品としての陶磁器を求める人々の存在がありました。</p><p>また、茶人たちは、自らの茶の湯にふさわしい茶碗や水指を陶工に求めました。煎茶を楽しむ文人たちも、独自の美意識で器を選びました。注文主の好みが職人の創意を刺激し、京都の窯元はそれぞれ異なる表現を発展させていきます。</p><p>京都の陶芸は、五条坂や清水坂などの地域に窯元や販売の場が集まり、都市の生活とともに育ってきました。仁清の色絵、乾山の意匠、茶碗や水指、日々の清水焼のうつわには、注文主の好みと陶工の創意が具体的な形で表れています。</p></div></section>
+   </div>
+   <div class="diff"><h3>他の地域との比較</h3><p>中国の景徳鎮は大規模な産地、ドイツのマイセンは王権の工場として発展しました。京都は、個人の作家と、注文主の目利きによる少量の仕事が中心です<span class="status">〔解釈〕</span>。</p></div>
+   <div class="closing"><strong>この素材が語ること</strong><br>京都の土が語るのは、自然資源だけでは産地の個性は決まらないということです。何を美しいと考える人がいて、その注文に応える職人がいる。その関係が、土地の名前を一つの工芸ブランドへと育ててきたのです。</div>
+   <div class="people">
+    <section><h4>受け手（誰が求めたか）</h4><div class="chips"><span class="chip">朝廷・公家</span><span class="chip">寺院</span><span class="chip">茶人</span><span class="chip">文人</span><span class="chip">商人</span></div></section>
+    <section><h4>文化を形づくったもの</h4><div class="chips"><span class="chip">京焼・清水焼</span><span class="chip">仁清の色絵</span><span class="chip">乾山の意匠</span><span class="chip">茶碗・水指</span></div></section>
+   </div>
+   <section class="visits"><h3>京都で鑑賞・参観できる実例</h3><div class="visit"><a href="https://kyototoujikikaikan.or.jp/" target="_blank" rel="noopener">京都陶磁器会館</a><p>京焼・清水焼の作家作品や窯元の品を展示・販売し、2階ギャラリーでは企画展も開催しています。</p></div><div class="visit"><a href="/app.html#spot=S216" class="spotlink" data-spot="S216">河井寛次郎記念館</a><p>陶芸作品だけでなく、本人の住居・陶房・登り窯を公開。作家の暮らしと美意識を空間ごと鑑賞できます。</p></div><div class="visit"><a href="/app.html#spot=S002" class="spotlink" data-spot="S002">清水焼団地（清水焼の郷）</a><p>窯元・卸問屋・作家・陶磁器関連の事業者が集まる山科の産地地区です。ショップ巡りのほか、工房見学や陶芸体験を案内する事業者もあります。体験・工房見学は予約や受入条件を各施設に確認してください。</p></div></section>
+  </div>
+ </details>
+</section>
+<section class="overview">
+ <h2>六つの素材を結ぶもの</h2>
+ <p>木、紙、糸、金、茶、土。素材や技法は外から伝わっても、それを何に使い、どのような美を求めるかは、京都に集まった注文主と作り手の関係のなかで形づくられました。</p>
+ <p>権力者が文化を注文し、寺社が技術を支え、茶人や芸術家が新しい美意識を示し、町衆や職人たちがそれを暮らしや祭礼へ広げる。京都の美術と工芸は、その長い関係が生み出したものです。</p>
+ <table>
+  <thead><tr><th>素材</th><th>外から来た種</th><th>京都で育った花実</th><th>主な受け手</th></tr></thead>
+  <tbody>
+   <tr><td>木</td><td>唐の仏教美術・木彫技術</td><td>寄木造・仏師の工房</td><td>寺院・貴族・武家</td></tr>
+   <tr><td>紙</td><td>中国の製紙・墨・書</td><td>料紙装飾・扇・祈りの紙</td><td>宮廷・寺社・町衆</td></tr>
+   <tr><td>糸</td><td>渡来の養蚕・機織り・海外の絹</td><td>有職文様・西陣織・山鉾の懸装品</td><td>朝廷・寺社・町衆</td></tr>
+   <tr><td>金</td><td>交易・仏教の荘厳・金属加工</td><td>金閣・黄金の茶室・鉄釜・祭礼金工</td><td>寺院・将軍・茶人</td></tr>
+   <tr><td>茶</td><td>宋の茶種と飲み方・唐物</td><td>侘び茶・茶室・家元制度</td><td>禅寺・茶人・家元</td></tr>
+   <tr><td>土</td><td>唐・宋の陶磁器と技術</td><td>京焼・清水焼・作家の表現</td><td>宮廷・茶人・文人・商人</td></tr>
+  </tbody>
+ </table>
+</section>
+<details class="glossary">
+ <summary>用語メモ — 専門用語を確認する</summary>
+ <table><tbody><tr><td>寄木造</td><td>複数の木材を別々に彫り、組み合わせて仏像をつくる技法です。</td></tr><tr><td>慶派</td><td>鎌倉時代に活躍した仏師の流派で、運慶・快慶が代表です。</td></tr><tr><td>弘法市</td><td>毎月21日に東寺で開かれる縁日の市です。</td></tr><tr><td>料紙装飾</td><td>和歌や書を書く紙に、染め・金銀・文様などを施すことです。</td></tr><tr><td>檜扇</td><td>薄い檜の板を綴じてつくった、宮廷で用いられた扇です。</td></tr><tr><td>写経</td><td>経典を書き写すこと。信仰や功徳を積む行為として行われました。</td></tr><tr><td>町衆</td><td>京都の商工業者を中心とする町人層で、自治や祭礼・文化を担いました。</td></tr><tr><td>有職文様</td><td>宮廷や公家の装束・調度に用いられた、格式に関わる伝統文様です。</td></tr><tr><td>山鉾・懸装品</td><td>祇園祭で巡行する山車を山鉾といい、それを飾る幕や織物などを懸装品といいます。</td></tr><tr><td>仕覆</td><td>茶入れなどの茶道具を包む布の袋です。</td></tr><tr><td>唐物</td><td>中国から日本へ伝わった美術工芸品の総称です。</td></tr><tr><td>鍍金</td><td>金属の表面に金などの薄い層を付ける技法です。</td></tr><tr><td>家元</td><td>流派の芸や作法を家として受け継ぎ、統率する立場です。</td></tr><tr><td>献茶式</td><td>神仏に茶を供える儀式です。</td></tr><tr><td>水指</td><td>茶席で釜に差し水をしたり、茶碗をすすぐ水を入れたりする器です。</td></tr></tbody></table>
+</details>
+<p class="final-note">本稿は、作品・文献・伝承をもとに、京都の美術と工芸を六つの素材から読み解く一つの見方です。〔通説〕は学説・伝承を含む説明、〔解釈〕は本構想独自の見方を示します。展示内容・拝観条件・体験の予約方法・祭礼の日程は変更されることがあります。訪問前に各施設の公式情報をご確認ください。</p>
+</div>
+</section>
+</main>
+<script>
+document.querySelectorAll('#list details').forEach(d=>d.addEventListener('toggle',()=>{
+ if(d.open)document.querySelectorAll('#list details').forEach(o=>{if(o!==d)o.open=false;});
+}));
+// テーマ連動（index.html と同じ kst キー: auto/light/dark）
+(function(){
+  const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(x){return d}};
+  const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}};
+  let th=ls('kst','auto');
+  const dark=()=>th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const apply=()=>{if(th==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=th;const tc=document.getElementById('tc');if(tc)tc.content=dark()?'#101226':'#EEEFE6'};
+  apply();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
+  addEventListener('storage',e=>{if(e.key==='kst'){th=ls('kst','auto');apply()}});
+})();
+// フッターナビ（アプリと同じ4入口）
+(function(){
+  const nav=document.createElement('nav');
+  nav.style.cssText='position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6;font:calc(15px*var(--fsz,1))/1.8 Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;';
+  const a=(h,t,s,on)=>`<a href="${h}" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;font-size:calc(13px*var(--fsz,1));font-weight:600;letter-spacing:.3em;text-decoration:none;line-height:1.5;${on?'color:var(--br);border-top:3px solid var(--br);margin-top:-1px':'color:var(--muted)'}">${t}<i style="font-style:normal;font-size:calc(11px*var(--fsz,1));font-weight:600;letter-spacing:.05em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis">${s}</i></a>`;
+  nav.innerHTML=a('./index.html?v=goju','名所','索引')+a('./index.html?v=cat','事柄','年代別')+a('./index-v6.html','背景','物語')+a('./art.html','美術','工芸史',true)+a('./figures.html','人物','索引');
+  document.body.appendChild(nav);
+  document.body.style.paddingBottom='calc(96px + env(safe-area-inset-bottom,0px))';
+})();
+
+// ---- 文字サイズ（A+ ボタン。標準→大→特大の3段階）----
+const FSZ=[1,1.15,1.3];
+let fszIdx=0;
+try{fszIdx=JSON.parse(localStorage.getItem('ksfz'))||0}catch(x){fszIdx=0}
+function applyFsz(){document.documentElement.style.setProperty('--fsz',FSZ[fszIdx]||1);document.querySelectorAll('.fszbtn').forEach(b=>b.classList.toggle('on',fszIdx>0))}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fsz]');if(!b)return;fszIdx=(fszIdx+1)%FSZ.length;try{localStorage.setItem('ksfz',JSON.stringify(fszIdx))}catch(x){}applyFsz()});
+applyFsz();
+</script>
+
+<div id="sel" style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:99;display:none"><button id="selbtn" style="background:var(--k3);color:#fff;border-radius:999px;padding:8px 18px;font-size:calc(14px*var(--fsz,1));border:0"></button></div>
+<div id="lk" style="position:fixed;inset-inline:0;bottom:0;max-height:70vh;overflow:auto;background:var(--surface2);color:var(--ink);border-top:3px double var(--gold,#8a6d3b);padding:12px 16px;z-index:98;display:none"></div>
+<script>
+// 選択語の調べる（app.html と同じ方式: 選択→ボタン→外部リンク集）
+(function(){
+  const sel=document.getElementById('sel'),btn=document.getElementById('selbtn'),lk=document.getElementById('lk');
+  let cur='';
+  document.addEventListener('selectionchange',()=>{
+    const g=getSelection(),tx=g?String(g).trim():'';
+    if(tx.length>=2&&tx.length<=30&&document.querySelector('main').contains(g.anchorNode)){cur=tx;btn.textContent='調べる：「'+tx+'」';sel.style.display='block'}
+    else{sel.style.display='none';cur=''}
+  });
+  btn.addEventListener('click',()=>{
+    if(!cur)return;
+    const q=encodeURIComponent(cur),A=(h,l)=>`<a target="_blank" rel="noopener" href="${h}" style="display:inline-block;margin:4px 14px 4px 0;color:var(--k3)">${l}</a>`;
+    lk.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:calc(17px*var(--fsz,1))"><b>${cur}</b><button id="lkx" style="border:0;background:none;font-size:calc(18px*var(--fsz,1))">×</button></div>
+    <div style="margin:8px 0">${A('https://www.google.com/search?q='+q,'Googleで調べる')}${A('https://ja.wikipedia.org/w/index.php?search='+q,'Wikipedia')}${A('https://cir.nii.ac.jp/all?q='+q,'CiNii')}${A('https://www.google.com/search?q='+q+'+site:kunishitei.bunka.go.jp','国指定文化財等DB')}${A('https://www.google.com/maps/search/?api=1&query='+q+'+京都','地図')}</div>`;
+    lk.style.display='block';
+    document.getElementById('lkx').addEventListener('click',()=>{lk.style.display='none'});
+    const g=getSelection();if(g)g.removeAllRanges();sel.style.display='none';
+  });
+  // スポットカードへのリンク: app.html を開いて該当スポットを表示
+  document.addEventListener('click',ev=>{
+    const a=ev.target.closest('a.spotlink');if(!a)return;ev.preventDefault();
+    location.href='/app.html#spot='+a.dataset.spot;
+  });
+})();
+</script>
+</body>
+</html>
